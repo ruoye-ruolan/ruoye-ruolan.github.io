@@ -1,11 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 74" role="img" aria-labelledby="name">
-  <title id="name">叶岚</title>
-  <path fill="#b63723" d="M3 1 13 .5l2 .8L36 .4Q40 .6 39.5 5L39 19l.6 2-.6 11 .7 6-.5 14 .6 5-.6 13Q39 74 35 73.5l-15-.4-3 .6-13-.2Q.4 73 .5 69L1 55l-.6-3 .7-12-.6-5 .3-17 .5-2L.6 5Q.5 1 3 1Z"/>
-  <g fill="none" stroke="#fff1cf" stroke-linejoin="round" stroke-linecap="square">
-    <path stroke-width="1.4" d="m3.5 4 32.7-.6.1 66.9-32.7.4Z"/>
-    <!-- 叶 -->
-    <path stroke-width="3.7" d="M8.2 10.5h8.4v19H8.2zM21 17.5l11-.3M26.5 8l.2 24"/>
-    <!-- 岚 -->
-    <path stroke-width="3.4" d="M9 40v5h22v-5M20 38v6M7.5 66q2.8-3 2.8-10v-6H29v10q0 5.5 4 5.5M15 54.5l9.5 10M24 54.5l-9 10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="name">
+  <title id="name">葉嵐</title>
+  <defs>
+    <filter id="edge" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" seed="21" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="sprout" d="M0 0v24M-11 5v4q0 9 11 9T11 9V5"/>
+  </defs>
+  <g filter="url(#edge)">
+    <path fill="#ba3825" d="M3 6Q5 2 11 3L41 2l6 2 2-2 45 1 21-1 3 2 3-2 29 1q8 0 7 7l1 35-2 4 1 12-1 46 2 14-1 25q1 11-7 11l-42 1-4-2-5 1-56-1-26 2-1-2-8 1q-6 0-5-9l-1-24 2-3-1-46 1-14-2-6Z"/>
+    <g fill="none" stroke="#fff4dc" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Right: 葉 / 艸 + 枼 -->
+      <use href="#sprout" x="99" y="13"/>
+      <use href="#sprout" x="134" y="13"/>
+      <path d="M87 50Q115 48 146 49M116 42V85M99 60v17q0 8 8 8h37M134 59v25M87 67h20m18 0h21"/>
+      <path d="M91 96q3 12 25 12t26-12M116 95v51M89 146q0-29 27-29t28 29"/>
+      <!-- Left: 嵐 / 山 + 風 -->
+      <path d="M14 15v13q0 14 14 14h26q14 0 14-14V15M41 12v9q0 9-22 17m22-17q0 9 22 17"/>
+      <path d="M12 105q4-10 4-46 0-13 12-13h29q11 0 11 10v8q0 8-9 8H42q-8 0-8 9v2q0 3 6 3h13q14 0 17 14M27 64h27"/>
+      <path d="M24 88q0 12 11 14 9 2 7 10-1 4-9 4H22q-10 0-9 8 1 9 13 4 9-3 11 2 2 4-5 10-4 5 3 7 8 2 14-5l9-8M43 111q19-6 24 5 4 11-7 10-6 0-10-6"/>
+    </g>
   </g>
 </svg>
