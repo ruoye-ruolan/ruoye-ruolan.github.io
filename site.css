@@ -278,3 +278,25 @@ footer{background:var(--tint)}
  .plot>div{grid-template-columns:44px 1fr 18px}
  .cells{gap:1px}
 }
+
+/* Two brush-written lines, read from right to left. */
+@font-face{font-family:Verse;src:url(assets/verse.woff2) format("woff2");font-display:swap}
+.verse{
+ position:absolute;right:4.6%;top:3.5%;display:flex;flex-direction:row-reverse;gap:.48em;
+ font:clamp(19px,1.55vw,29px)/1 Verse,serif;color:#2c302a;
+ text-shadow:0 0 .25em #fff4e0,0 0 .55em #fff4e0;
+}
+.verse span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em}
+.verse span+span{margin-top:.68em}
+.verse span+span:after{
+ content:"";display:block;position:absolute;left:.21em;bottom:-.7em;width:.55em;height:.63em;
+ background:#ac412c;box-shadow:inset 0 0 0 1px #a63925,inset 0 0 0 2px #f6ceaa;
+ border-radius:2px;transform:rotate(-4deg)
+}
+.dark .verse{color:#fff4dc;text-shadow:0 1px .24em #122220,0 0 .6em #122220}
+@media(max-width:850px){.verse{top:auto;bottom:34vw;font-size:clamp(16px,2.75vw,22px)}}
+@media(max-width:550px){.verse{bottom:45vw;font-size:clamp(14px,4vw,20px)}}
+@media(max-width:355px){
+ .intro{padding-bottom:calc(62vw + 48px)}
+ .verse{bottom:calc(62vw - 3.8em)}
+}
