@@ -284,6 +284,10 @@ footer{background:var(--tint)}
  position:absolute;--seal-size:clamp(32px,1.86em,50px);right:max(4.6%,calc(var(--seal-size) - 1em + 3vw));top:3.5%;
  font-size:clamp(19px,1.55vw,29px);width:3.05em;height:5.85em;
 }
+/* Both lines share one transparent image, split at the central gutter. */
+.verse .first-line{position:absolute;inset:0;transform:translateY(-.45em)}
+.verse .first-line .brush{clip-path:inset(0 0 0 50%)}
+.verse > .brush{clip-path:inset(0 50% 0 0)}
 .verse .brush{
  display:block;width:100%;height:100%;
  filter:drop-shadow(0 0 .11em #ffefd4) drop-shadow(0 0 .18em #ffefd4)
