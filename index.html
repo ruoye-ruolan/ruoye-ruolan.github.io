@@ -7,8 +7,8 @@
 <meta name="description" content="ruoye-ruolan is a bioinformatics and full-stack engineer. Explore scientific visualization, full-stack design with React and Go, and open-source tools.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/landscape.png" as="image">
-<link rel="stylesheet" href="site.css?v=4">
-<script src="site.js?v=4" defer></script>
+<link rel="stylesheet" href="site.css?v=5">
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,11 +37,11 @@
 </header>
 <main>
  <section class="hero" id="home">
-  <div class="painting"></div>
+  <div class="painting" aria-hidden="true"><span class="moonlight"></span></div>
   <div class="wrap intro">
    <div class="overline">Bioinformatics &amp; <span>Full-Stack Engineer</span></div>
    <h1>ruoye-ruolan</h1>
-   <p class="summary">I build software for researchers, from interactive figure editors in React to Go services that coordinate analysis jobs and run R and Python code.</p>
+   <p class="summary">I build scientific software, from interactive data visualizations to backend services that keep analyses running when workers restart.</p>
    <div class="actions">
     <a class="primary" href="#engineering"><span>Explore my work</span><svg><use href="#arrow"/></svg></a>
     <a class="secondary" href="https://github.com/ruoye-ruolan"><svg><use href="#github"/></svg>GitHub</a>
@@ -49,55 +49,75 @@
   </div>
  </section>
  <section class="wrap block" id="engineering">
-  <div class="section-title"><h2>Full-stack engineering</h2></div>
+  <div class="section-title"><small>01 / Full-stack engineering</small><h2>Scientific figure workspace</h2></div>
   <div class="case">
    <div class="brief">
-    <small>Case study · Private platform</small>
-    <h3>A workspace for scientific figures</h3>
-    <p>A researcher opens a saved figure weeks later. The original upload is gone. What can the application still recover?</p>
-    <p>I designed and built the workflow across the browser, API and rendering services. I kept the plot settings separate from the source file so users could recover their work even when the data needed to be supplied again.</p>
+    <p class="lede">What should a researcher get back when they reopen a figure after its source file expires?</p>
+    <p>I designed the editor and built the services behind it. The browser saves column mappings and display settings separately from the upload. When the file expires, the researcher can restore those choices, replace the data and redraw the figure.</p>
     <dl class="stack">
-     <div><dt>Interface</dt><dd>React, TypeScript</dd></div>
-     <div><dt>Services</dt><dd>Go, Gin, PostgreSQL</dd></div>
-     <div><dt>Rendering</dt><dd>R, Python</dd></div>
-     <div><dt>Verification</dt><dd>Playwright, GitHub Actions</dd></div>
+     <div><dt>Interface</dt><dd>React · TypeScript</dd></div>
+     <div><dt>API &amp; jobs</dt><dd>Go · Gin · PostgreSQL</dd></div>
+     <div><dt>Rendering</dt><dd>R · Python</dd></div>
+     <div><dt>Testing</dt><dd>Playwright · GitHub Actions</dd></div>
     </dl>
+    <p class="caption">Anonymized project. The interactive demo uses fictional data.</p>
    </div>
    <figure class="demo">
-    <figcaption><strong>Figure history</strong><small>Interactive example</small></figcaption>
-    <div class="plot-controls">
-     <label for="order">Group order</label>
-     <select id="order"><option value="original">As uploaded</option><option value="descending">Highest first</option></select>
+    <figcaption>
+     <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4M3 20h18M8 15v-4m5 4V5m5 10V8" /></svg>Figure editor</strong>
+     <span id="fileState">Sample loaded</span>
+    </figcaption>
+    <div class="canvas">
+     <div class="plot-controls">
+      <div class="views" role="group" aria-label="Chart type">
+       <button type="button" id="matrix" aria-pressed="true">Heatmap</button>
+       <button type="button" id="bars" aria-pressed="false">Means</button>
+      </div>
+      <select id="order" aria-label="Group order"><option value="original">As uploaded</option><option value="descending">Highest first</option><option value="ascending">Lowest first</option></select>
+     </div>
+     <div class="plot-heading"><span>Group</span><output id="reading">Select a cell to see its value</output><span>Mean</span></div>
+     <div class="plot" aria-label="Example values by group"></div>
+     <div class="missing" hidden><strong>Source file unavailable</strong><span>Your chart settings are still here.</span></div>
+     <div class="legend"><span id="scale">12 values per group</span><span>0 <i></i> 100</span></div>
+     <div class="demo-actions">
+      <button type="button" id="reopen">Reopen without file</button>
+      <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>Reset</button>
+     </div>
+     <p id="feedback" role="status">Try a different chart or order, then reopen without the file.</p>
     </div>
-    <div class="plot" aria-label="Example values by group">
-     <div data-value="38"><span>Group A</span><i style="--value:38%"></i><b>38</b></div>
-     <div data-value="76"><span>Group B</span><i style="--value:76%"></i><b>76</b></div>
-     <div data-value="54"><span>Group C</span><i style="--value:54%"></i><b>54</b></div>
-     <div data-value="91"><span>Group D</span><i style="--value:91%"></i><b>91</b></div>
-    </div>
-    <div class="missing" hidden>Source file unavailable</div>
-    <div class="demo-actions">
-     <button type="button" id="reopen">Reopen without file</button>
-     <button type="button" id="reset">Reset</button>
-    </div>
-    <p id="feedback" role="status">Change the order, then reopen the figure without its file.</p>
-    <div class="caption">Fictional data · Runs locally in your browser</div>
    </figure>
   </div>
-  <div class="decisions">
-   <div><span class="index">01</span><h3>Keep the source intact</h3>
-    <p>I built controls for mapping columns and undoing changes to group order. The Go service prepares an in-memory view for rendering, so the original table stays intact. I added checks for both immediate and queued requests.</p>
+  <div class="architecture">
+   <div class="arch-head"><h3>Inside the system</h3><span>Explore each layer</span></div>
+   <div class="pipeline" role="group" aria-label="Engineering decisions">
+    <button aria-pressed="true" aria-controls="editor">
+     <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M11 11v16M7 8h1M15 22l4-5 3 2 4-5"/></svg>
+     <span><small>01 / Interface</small>Figure editor</span>
+    </button>
+    <svg><use href="#arrow"/></svg>
+    <button aria-pressed="false" aria-controls="queue">
+     <svg viewBox="0 0 32 32"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/></svg>
+     <span><small>02 / Services</small>Job queue</span>
+    </button>
+    <svg><use href="#arrow"/></svg>
+    <button aria-pressed="false" aria-controls="render">
+     <svg viewBox="0 0 32 32"><path d="M4 3v25h25M9 22v-6m6 6V9m6 13V5m6 17V12"/></svg>
+     <span><small>03 / Compute</small>Rendering</span>
+    </button>
+    <svg><use href="#arrow"/></svg>
+    <button aria-pressed="false" aria-controls="replay">
+     <svg viewBox="0 0 32 32"><path d="M4 4v9h9M4 13a12 12 0 1 1 2 10M16 9v8l5 3"/></svg>
+     <span><small>04 / Testing</small>Recovery</span>
+    </button>
    </div>
-   <div><span class="index">02</span><h3>Recover interrupted jobs</h3>
-    <p>I implemented time-limited job claims in PostgreSQL. When a worker shuts down, it returns unfinished work to the queue and preserves the attempt record. I tested shutdowns with running workers, including the case where a job is claimed just as shutdown begins.</p>
-   </div>
-   <div><span class="index">03</span><h3>Test the return visit</h3>
-    <p>I wrote browser tests for opening a saved analysis in context. If an upload has expired, the interface restores the settings and asks for a replacement file. Once that file is replaced, the warning clears for that input alone.</p>
-   </div>
+   <div class="decision" id="editor"><h4>Keep edits reversible</h4><p>I built controls for mapping columns and reordering groups. A researcher can undo a change to one group order without losing the other settings or editing the original table.</p></div>
+   <div class="decision" id="queue" hidden><h4>Recover interrupted jobs</h4><p>I implemented time-limited job claims in PostgreSQL. When a worker shuts down, it returns unfinished work to the queue and preserves the attempt record. I tested the case where a worker claims a job just as shutdown begins.</p></div>
+   <div class="decision" id="render" hidden><h4>Preserve the original table</h4><p>I built the Go service that prepares an in-memory view of a long table for plotting. Both immediate requests and queued jobs can use that view. The uploaded file stays intact for the next figure.</p></div>
+   <div class="decision" id="replay" hidden><h4>Test the return visit</h4><p>I wrote Playwright tests for reopening saved analyses. If an input expires, the editor asks for a replacement. Replacing one file clears its warning while leaving any other missing inputs visible.</p></div>
   </div>
  </section>
  <section class="wrap block" id="research">
-  <div class="section-title"><h2>Research interests</h2></div>
+  <div class="section-title"><small>02 / Research</small><h2>Research interests</h2></div>
   <div class="studies">
    <article><div class="drawing" id="helix"></div>
     <h3>Bioinformatics</h3>
@@ -105,7 +125,7 @@
    </article>
    <article><div class="drawing" id="network"></div>
     <h3>Graph neural networks</h3>
-    <p>I’m interested in how the edges we choose for a biological network shape what a graph model learns.</p>
+    <p>How does the way we connect genes in a network shape what a graph model learns?</p>
    </article>
    <article><div class="drawing" id="cause"></div>
     <h3>Causal inference</h3>
@@ -114,16 +134,26 @@
   </div>
  </section>
  <section class="wrap block" id="projects">
-  <div class="section-title"><h2>Open source</h2></div>
-  <a class="row" href="https://github.com/ruoye-ruolan/clip-bridge">
-   <span class="index">01</span><div><h3>ClipBridge</h3><p>I built a Rust tool that copies a Mac screenshot over SSH so you can paste it into a Linux or WSL terminal while keeping the original on your Mac.</p></div>
-   <small>Rust · SSH</small><svg><use href="#arrow"/></svg></a>
-  <a class="row" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">
-   <span class="index">02</span><div><h3>LLM fine-tuning practice</h3><p>A study plan and Python exercises on LoRA fine-tuning and retrieval-augmented generation.</p></div>
-   <small>Python · LoRA</small><svg><use href="#arrow"/></svg></a>
+  <div class="section-title"><small>03 / Projects</small><h2>Open source</h2></div>
+  <div class="projects">
+   <a class="project" href="https://github.com/ruoye-ruolan/clip-bridge">
+    <div class="project-art terminal">
+     <svg viewBox="0 0 500 160" aria-hidden="true">
+      <g transform="translate(94 27)"><rect width="128" height="88" rx="7"/><path d="M-9 96h146M10 74l29-34 18 21 23-29 37 42z"/><circle cx="46" cy="24" r="7" class="sun-disc"/></g>
+      <path class="transfer" d="M236 75h44"/><path d="M273 68l7 7-7 7"/>
+      <g transform="translate(294 34)"><rect width="118" height="87" rx="7"/><path d="M0 19h118M10 10h1m7 0h1m7 0h1M15 38l11 10-11 10m19 0h14"/></g>
+     </svg>
+    </div>
+    <div class="project-copy"><small>Rust · SSH</small><h3>ClipBridge <svg><use href="#arrow"/></svg></h3><p>Paste a Mac screenshot into a remote Linux or WSL terminal over SSH while keeping the original on your clipboard.</p></div>
+   </a>
+   <a class="project" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">
+    <div class="project-art layers"><svg viewBox="0 0 500 160" id="layers" aria-hidden="true"></svg></div>
+    <div class="project-copy"><small>Python · LoRA</small><h3>LLM fine-tuning practice <svg><use href="#arrow"/></svg></h3><p>A collection of study notes and Python exercises on low-rank adaptation and retrieval-augmented generation.</p></div>
+   </a>
+  </div>
  </section>
  <section class="wrap block" id="notes">
-  <div class="section-title"><h2>Field notes</h2></div>
+  <div class="section-title"><small>04 / Writing</small><h2>Field notes</h2></div>
   <details><summary><span>Why a retry button can be the wrong fix</span></summary>
    <p>A plot can fail because a worker stopped or because its input disappeared. Both failures may look the same in a browser. Only the first can be fixed by running the same request again.</p>
    <p>I separate the two cases at the API boundary. The job queue can recover interrupted work. A missing input needs a different response. The editor keeps the column mapping, points to the missing file and lets the user replace it without rebuilding the entire figure.</p>
@@ -142,8 +172,8 @@
   </details>
  </section>
  <section class="wrap block" id="about">
-  <div class="section-title"><h2>About me</h2></div>
-  <p class="bio">I’m ruoye-ruolan, a bioinformatics engineer and a full-stack engineer. I work across the web stack, from database design and APIs to user interfaces. I use Python and R to analyze biological data and Go and Rust to build developer tools. I’m also exploring language model fine-tuning and retrieval-augmented generation.</p>
+  <div class="section-title"><small>05 / Profile</small><h2>About me</h2></div>
+  <p class="bio">I’m ruoye-ruolan. I use Python and R to study biological data, React to build research interfaces, and Go and Rust to develop services and command-line tools. My interests meet in a practical question: can someone reproduce a figure weeks after they first made it?</p>
   <details id="stats" open><summary><span>GitHub activity and languages</span></summary>
    <div class="stats">
     <img data-card="activity" alt="GitHub contribution calendar" width="400" height="254" loading="lazy">
@@ -153,6 +183,6 @@
   </details>
  </section>
 </main>
-<footer class="wrap"><a href="https://github.com/ruoye-ruolan">© ruoye-ruolan ↗</a><a href="#home">Back to top ↑</a></footer>
+<footer><div class="wrap foot"><a href="https://github.com/ruoye-ruolan">© ruoye-ruolan ↗</a><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>
