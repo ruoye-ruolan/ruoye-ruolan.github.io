@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ruoye-ruolan · 生物信息工程师</title>
+<meta name="description" content="ruoye-ruolan 的个人主页，记录生物信息学、图神经网络与因果推断的研究兴趣，分享开源项目与工程札记。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/landscape.png" as="image">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="45" height="38">ruoye-ruolan</a>
+  <nav id="nav">
+   <a href="#home" class="active" data-en="Home">首页</a>
+   <a href="#research" data-en="Research">研究方向</a>
+   <a href="#projects" data-en="Projects">开源项目</a>
+   <a href="#notes" data-en="Notes">技术札记</a>
+   <a href="#about" data-en="About">关于我</a>
+  </nav>
+  <div class="switches">
+   <button id="language" aria-label="Switch to English">EN</button>
+   <button id="mode" aria-label="切换深浅模式" data-label="Toggle color theme">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+   </button>
+   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单" data-label="Navigation menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="hero" id="home">
+  <div class="painting"></div>
+  <div class="wrap intro">
+   <div class="overline">BIOINFORMATICS ENGINEER</div>
+   <h1>ruoye-ruolan<span class="seal" aria-hidden="true">生<br>信</span></h1>
+   <p class="role" data-en="Bioinformatics engineer">生物信息工程师</p>
+   <p class="summary" data-en="I study how graph models and causal inference can help us understand biological data. I build tools for reproducible research.">用图神经网络与因果推断理解生物数据，<br>为可复现的科研工作流开发工具。</p>
+   <div class="actions">
+    <a class="primary" href="#projects"><span data-en="View projects">查看项目</span><svg><use href="#arrow"/></svg></a>
+    <a class="secondary" href="https://github.com/ruoye-ruolan"><svg><use href="#github"/></svg>GitHub</a>
+   </div>
+  </div>
+ </section>
+ <section class="wrap block" id="research">
+  <div class="section-title"><h2 data-en="Research interests">研究方向</h2><small>Research</small></div>
+  <div class="studies">
+   <article><div class="drawing" id="helix"></div>
+    <h3 data-en="Bioinformatics">生物信息学</h3>
+    <p data-en="How do sample annotations and batch effects change what we see in gene expression data?">从基因表达数据出发，关注样本注释和批次效应如何影响分析结论。</p>
+   </article>
+   <article><div class="drawing" id="network"></div>
+    <h3 data-en="Graph neural networks">图神经网络</h3>
+    <p data-en="I’m interested in how the edges we choose for a biological network shape what a graph model learns.">把生物实体之间的关系表示成图，探索不同的连边方式如何改变模型学到的信息。</p>
+   </article>
+   <article><div class="drawing" id="cause"></div>
+    <h3 data-en="Causal inference">因果推断</h3>
+    <p data-en="Which assumptions let us move from an association in observational data to a causal interpretation?">从观测数据里的相关性出发，用因果图梳理混杂因素和解释结果所需的假设。</p>
+   </article>
+  </div>
+ </section>
+ <section class="wrap block" id="projects">
+  <div class="section-title"><h2 data-en="Open source">开源项目</h2><small>Projects</small></div>
+  <a class="row" href="https://github.com/ruoye-ruolan/clip-bridge">
+   <span class="index">01</span><div><h3>ClipBridge</h3><p data-en="Paste a screenshot from your Mac into a remote Linux or WSL terminal over SSH.">让 Mac 剪贴板里的截图，可以直接粘贴进通过 SSH 连接的 Linux 或 WSL 终端。</p></div>
+   <small>Rust · SSH</small><svg><use href="#arrow"/></svg></a>
+  <a class="row" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">
+   <span class="index">02</span><div><h3 data-en="LLM fine-tuning practice">大语言模型微调实践</h3><p data-en="A study plan and Python exercises on LoRA fine-tuning and retrieval-augmented generation.">整理 LoRA 微调与检索增强生成的学习计划，记录 Python 实践过程。</p></div>
+   <small>Python · LoRA</small><svg><use href="#arrow"/></svg></a>
+ </section>
+ <section class="wrap block" id="notes">
+  <div class="section-title"><h2 data-en="Field notes">技术札记</h2><small>Notes</small></div>
+  <details><summary><span data-en="When a sample table silently changes the result">当样本表悄悄改变了分析结果</span></summary>
+   <p data-en="Imagine two files with the same three samples. An expression matrix lists A, B, C, while a sample table lists B, A, C. Joining by row position silently swaps two labels. No dimensions change, so a plot can look perfectly ordinary.">假设表达矩阵中的样本顺序是 A、B、C，分组表却是 B、A、C。按位置拼接会交换两个样本的标签。矩阵维度没变，画出来的图也可能看起来很正常。</p>
+   <p data-en="Check that both sets of identifiers are unique and identical, then reorder the annotations by ID. Save that mapping alongside the figure so that a future reader can trace each point back to its sample.">先确认两边的样本编号都唯一、集合相同，再按编号重排注释。把这份映射关系和图一起保存，回看结果时，图上的每个点都能追溯到原始样本。</p>
+  </details>
+  <details><summary><span data-en="What counts as a neighbor in a graph?">图里的「邻居」是怎么来的？</span></summary>
+   <p data-en="A graph connecting similar expression profiles and one connecting known interactions can contain exactly the same genes. Their edges answer different questions. A neighbor in the first graph has a similar pattern. A neighbor in the second has a documented interaction.">同一组基因，可以按表达曲线的相似度连边，也可以按已知相互作用连边。前者的邻居代表变化趋势相近，后者的邻居代表有相互作用记录。两张图里的节点一样，边的含义却不同。</p>
+   <p data-en="When comparing models, hold the split and node features fixed and vary only the edge rule. This helps separate the effect of graph construction from changes in model architecture.">比较模型时，可以先固定数据划分和节点特征，只改变连边规则。这样更容易判断性能变化有多少来自构图方式。</p>
+  </details>
+  <details><summary><span data-en="Why a remote terminal can’t see a local screenshot">为什么远程终端读不到本地截图？</span></summary>
+   <p data-en="A remote shell receives the file path you paste. That path belongs to the laptop, while the process trying to open it runs on another machine. A screenshot held only in the clipboard may not even have a path.">把本地图片路径粘贴到远程终端，远端进程收到的是一段文字。这个路径属于本地文件系统，而刚截到剪贴板里的图片甚至可能还没有路径。</p>
+   <p data-en="ClipBridge transfers a copy of the image over SSH, keeping the original on the Mac. This separates two jobs that look like one gesture: moving the bytes and asking the remote tool to use them.">ClipBridge 通过 SSH 传输图片副本，同时保留 Mac 剪贴板里的原图。一次粘贴动作背后，其实包含两件事，先传输图片，再让远端工具使用它。</p>
+  </details>
+ </section>
+ <section class="wrap block" id="about">
+  <div class="section-title"><h2 data-en="About me">关于我</h2><small>About</small></div>
+  <p class="bio" data-en="I’m ruoye-ruolan, a bioinformatics engineer. I use Python and R for data analysis, Go and Rust for tools. I’m also exploring language model fine-tuning and retrieval-augmented generation.">我是 ruoye-ruolan，一名生物信息工程师。我用 Python 和 R 分析数据，用 Go 和 Rust 编写工具，也在学习语言模型微调与检索增强生成。</p>
+  <details id="stats"><summary><span data-en="GitHub activity and languages">GitHub 贡献与语言分布</span></summary>
+   <div class="stats">
+    <img data-card="activity" alt="GitHub contribution calendar" width="400" height="254" loading="lazy">
+    <img data-card="languages" alt="Languages by bytes" width="400" height="254" loading="lazy">
+   </div>
+   <a class="more" href="https://github.com/ruoye-ruolan#github-overview" data-en="All GitHub statistics ↗">查看完整 GitHub 统计 ↗</a>
+  </details>
+ </section>
+</main>
+<footer class="wrap"><a href="https://github.com/ruoye-ruolan">© ruoye-ruolan ↗</a><a href="#home" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+</body>
+</html>
