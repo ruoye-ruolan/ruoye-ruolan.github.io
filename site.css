@@ -45,8 +45,8 @@ h1{font-size:clamp(72px,7.2vw,122px);font-weight:500;letter-spacing:-.048em;line
 .actions a:hover{transform:translateY(-3px)}
 .primary:hover{background:var(--red);border-color:var(--red)}
 .secondary:hover{background:var(--paper)}
-.block{padding-block:clamp(48px,5vw,90px);border-bottom:1px solid var(--line)}
-.section-title{gap:20px;margin-bottom:38px}
+.block{padding-block:clamp(38px,3.6vw,64px);border-bottom:1px solid var(--line)}
+.section-title{gap:20px;margin-bottom:26px}
 .section-title:after{content:"";height:1px;background:var(--line);flex:1}
 h2{font-size:clamp(29px,2.45vw,44px);font-weight:600;line-height:1.45}
 small{color:var(--red)}
@@ -60,7 +60,7 @@ article:last-child{padding-right:0}
 .drawing .dot{fill:var(--red);stroke:var(--red)}
 h3{font-size:clamp(21px,1.6vw,29px);font-weight:600;line-height:1.5}
 .block p{color:var(--sub);margin-top:12px;max-width:48em;line-height:1.95}
-.row{gap:3vw;padding:26px 0}
+.row{gap:3vw;padding:18px 0}
 .row+.row,details+details{border-top:1px solid var(--line)}
 .index{font:italic 24px EB;color:var(--red)}
 .row small{margin-left:auto;white-space:nowrap;color:var(--sub)}
@@ -112,7 +112,7 @@ footer{padding:36px 0;justify-content:space-between;font-size:14px}
  h1{font-size:14.4vw;margin-top:13px}
  .summary,.block p{font-size:15px;line-height:1.85}
  .actions{gap:12px;margin-top:22px}
- .actions a{font-size:14px;padding:10px 17px;gap:9px}
+ .actions a{font-size:14px;padding:10px 12px;gap:9px}
  .section-title{gap:13px;margin-bottom:28px}
  .block{padding:36px 0}
  .row{align-items:baseline;gap:10px;padding:18px 0}
@@ -127,4 +127,44 @@ footer{padding:36px 0;justify-content:space-between;font-size:14px}
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
  *{transition:none!important}
+}
+
+/* Engineering case study */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.brief h3{font-size:clamp(28px,2.3vw,39px);line-height:1.15;margin:12px 0 20px}
+.block .case p,.decisions p{line-height:1.7}
+.stack{font-size:14px;margin:22px 0 0}
+.stack div{display:grid;grid-template-columns:32% 1fr;border-top:1px solid var(--line);padding:6px 0}
+.stack dt{color:var(--sub)}
+.stack dd{margin:0;font-weight:500}
+.demo{margin:0;padding:clamp(20px,2.2vw,36px);background:color-mix(in srgb,var(--green) 5%,var(--paper));border:1px solid var(--line);border-radius:8px}
+.demo figcaption,.plot-controls,.demo-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.demo strong{font:600 24px var(--serif)}
+.demo small{font-size:10px;letter-spacing:.12em}
+.plot-controls{margin:18px 0 12px;font-size:14px}
+.plot-controls select{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px;font:inherit}
+.plot,.missing{height:156px;padding-block:10px;border-block:1px solid var(--line)}
+.plot>div{height:25%;display:grid;align-items:center;grid-template-columns:66px 1fr 26px;gap:6px;font-size:13px}
+.plot i{width:var(--value);height:12px;background:var(--green);border-radius:0 2px 2px 0}
+.plot div[data-value="91"] i{background:var(--red)}
+.plot b{text-align:right;font-variant-numeric:tabular-nums}
+.missing:not([hidden]){display:grid;place-items:center;color:var(--red);font:600 21px var(--serif)}
+.demo-actions{margin-top:20px}
+.demo-actions button{font-size:14px;padding:9px 12px;line-height:1.4}
+#reopen{background:var(--green);color:var(--paper);border-radius:4px}
+#reopen:hover{background:var(--red)}
+#reset{padding-inline:0;text-decoration:underline;text-underline-offset:4px}
+#feedback{font-size:14px;min-height:3.4em}
+.caption{font-size:12px;color:var(--sub);margin-top:8px}
+.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:36px}
+.decisions>div{border-top:1px solid var(--line);padding-top:16px}
+.decisions h3{margin-top:5px}
+@media(max-width:950px){
+ .case,.decisions{grid-template-columns:1fr;gap:24px}
+ .decisions{margin-top:28px}
+}
+@media(max-width:550px){
+ .stack div{grid-template-columns:36% 1fr}
+ .demo{padding:16px}
+ .demo-actions button{font-size:13px}
 }

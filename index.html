@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ruoye-ruolan · Bioinformatics &amp; Full-Stack Engineer</title>
-<meta name="description" content="ruoye-ruolan is a bioinformatics and full-stack engineer. Explore open-source projects, research interests and notes on biological data and software development.">
+<meta name="description" content="ruoye-ruolan is a bioinformatics and full-stack engineer. Explore scientific visualization, full-stack design with React and Go, and open-source tools.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/landscape.png" as="image">
-<link rel="stylesheet" href="site.css?v=3">
-<script src="site.js?v=2" defer></script>
+<link rel="stylesheet" href="site.css?v=4">
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,6 +20,7 @@
   <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="45" height="38">ruoye-ruolan</a>
   <nav id="nav">
    <a href="#home" class="active">Home</a>
+   <a href="#engineering">Engineering</a>
    <a href="#research">Research</a>
    <a href="#projects">Projects</a>
    <a href="#notes">Notes</a>
@@ -40,10 +41,58 @@
   <div class="wrap intro">
    <div class="overline">Bioinformatics &amp; <span>Full-Stack Engineer</span></div>
    <h1>ruoye-ruolan</h1>
-   <p class="summary">I build web applications and tools for reproducible research. I also study how graph models and causal inference can help us understand biological data.</p>
+   <p class="summary">I build software for researchers, from interactive figure editors in React to Go services that coordinate analysis jobs and run R and Python code.</p>
    <div class="actions">
-    <a class="primary" href="#projects"><span>View projects</span><svg><use href="#arrow"/></svg></a>
+    <a class="primary" href="#engineering"><span>Explore my work</span><svg><use href="#arrow"/></svg></a>
     <a class="secondary" href="https://github.com/ruoye-ruolan"><svg><use href="#github"/></svg>GitHub</a>
+   </div>
+  </div>
+ </section>
+ <section class="wrap block" id="engineering">
+  <div class="section-title"><h2>Full-stack engineering</h2></div>
+  <div class="case">
+   <div class="brief">
+    <small>Case study · Private platform</small>
+    <h3>A workspace for scientific figures</h3>
+    <p>A researcher opens a saved figure weeks later. The original upload is gone. What can the application still recover?</p>
+    <p>I designed and built the workflow across the browser, API and rendering services. I kept the plot settings separate from the source file so users could recover their work even when the data needed to be supplied again.</p>
+    <dl class="stack">
+     <div><dt>Interface</dt><dd>React, TypeScript</dd></div>
+     <div><dt>Services</dt><dd>Go, Gin, PostgreSQL</dd></div>
+     <div><dt>Rendering</dt><dd>R, Python</dd></div>
+     <div><dt>Verification</dt><dd>Playwright, GitHub Actions</dd></div>
+    </dl>
+   </div>
+   <figure class="demo">
+    <figcaption><strong>Figure history</strong><small>Interactive example</small></figcaption>
+    <div class="plot-controls">
+     <label for="order">Group order</label>
+     <select id="order"><option value="original">As uploaded</option><option value="descending">Highest first</option></select>
+    </div>
+    <div class="plot" aria-label="Example values by group">
+     <div data-value="38"><span>Group A</span><i style="--value:38%"></i><b>38</b></div>
+     <div data-value="76"><span>Group B</span><i style="--value:76%"></i><b>76</b></div>
+     <div data-value="54"><span>Group C</span><i style="--value:54%"></i><b>54</b></div>
+     <div data-value="91"><span>Group D</span><i style="--value:91%"></i><b>91</b></div>
+    </div>
+    <div class="missing" hidden>Source file unavailable</div>
+    <div class="demo-actions">
+     <button type="button" id="reopen">Reopen without file</button>
+     <button type="button" id="reset">Reset</button>
+    </div>
+    <p id="feedback" role="status">Change the order, then reopen the figure without its file.</p>
+    <div class="caption">Fictional data · Runs locally in your browser</div>
+   </figure>
+  </div>
+  <div class="decisions">
+   <div><span class="index">01</span><h3>Keep the source intact</h3>
+    <p>I built controls for mapping columns and undoing changes to group order. The Go service prepares an in-memory view for rendering, so the original table stays intact. I added checks for both immediate and queued requests.</p>
+   </div>
+   <div><span class="index">02</span><h3>Recover interrupted jobs</h3>
+    <p>I implemented time-limited job claims in PostgreSQL. When a worker shuts down, it returns unfinished work to the queue and preserves the attempt record. I tested shutdowns with running workers, including the case where a job is claimed just as shutdown begins.</p>
+   </div>
+   <div><span class="index">03</span><h3>Test the return visit</h3>
+    <p>I wrote browser tests for opening a saved analysis in context. If an upload has expired, the interface restores the settings and asks for a replacement file. Once that file is replaced, the warning clears for that input alone.</p>
    </div>
   </div>
  </section>
@@ -67,7 +116,7 @@
  <section class="wrap block" id="projects">
   <div class="section-title"><h2>Open source</h2></div>
   <a class="row" href="https://github.com/ruoye-ruolan/clip-bridge">
-   <span class="index">01</span><div><h3>ClipBridge</h3><p>Paste a screenshot from your Mac into a remote Linux or WSL terminal over SSH.</p></div>
+   <span class="index">01</span><div><h3>ClipBridge</h3><p>I built a Rust tool that copies a Mac screenshot over SSH so you can paste it into a Linux or WSL terminal while keeping the original on your Mac.</p></div>
    <small>Rust · SSH</small><svg><use href="#arrow"/></svg></a>
   <a class="row" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">
    <span class="index">02</span><div><h3>LLM fine-tuning practice</h3><p>A study plan and Python exercises on LoRA fine-tuning and retrieval-augmented generation.</p></div>
@@ -75,6 +124,10 @@
  </section>
  <section class="wrap block" id="notes">
   <div class="section-title"><h2>Field notes</h2></div>
+  <details><summary><span>Why a retry button can be the wrong fix</span></summary>
+   <p>A plot can fail because a worker stopped or because its input disappeared. Both failures may look the same in a browser. Only the first can be fixed by running the same request again.</p>
+   <p>I separate the two cases at the API boundary. The job queue can recover interrupted work. A missing input needs a different response. The editor keeps the column mapping, points to the missing file and lets the user replace it without rebuilding the entire figure.</p>
+  </details>
   <details><summary><span>When a sample table silently changes the result</span></summary>
    <p>Imagine two files with the same three samples. An expression matrix lists A, B, C, while a sample table lists B, A, C. Joining by row position silently swaps two labels. No dimensions change, so a plot can look perfectly ordinary.</p>
    <p>Check that both sets of identifiers are unique and identical, then reorder the annotations by ID. Save that mapping alongside the figure so that a future reader can trace each point back to its sample.</p>
@@ -91,7 +144,7 @@
  <section class="wrap block" id="about">
   <div class="section-title"><h2>About me</h2></div>
   <p class="bio">I’m ruoye-ruolan, a bioinformatics engineer and a full-stack engineer. I work across the web stack, from database design and APIs to user interfaces. I use Python and R to analyze biological data and Go and Rust to build developer tools. I’m also exploring language model fine-tuning and retrieval-augmented generation.</p>
-  <details id="stats"><summary><span>GitHub activity and languages</span></summary>
+  <details id="stats" open><summary><span>GitHub activity and languages</span></summary>
    <div class="stats">
     <img data-card="activity" alt="GitHub contribution calendar" width="400" height="254" loading="lazy">
     <img data-card="languages" alt="Languages by bytes" width="400" height="254" loading="lazy">
