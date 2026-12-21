@@ -3,42 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ruoye-ruolan · Bioinformatics &amp; Full-Stack Engineer</title>
-<meta name="description" content="ruoye-ruolan is a bioinformatics and full-stack engineer. Explore scientific visualization, full-stack design with React and Go, and open-source tools.">
+<title>ruoye-ruolan</title>
 <link rel="icon" href="assets/mark.svg">
-<link rel="preload" href="assets/river-skiff.png" as="image">
-<link rel="stylesheet" href="site.css?v=20">
-<script src="site.js?v=6" defer></script>
+<style>
+body{margin:0;background:#fff5e7}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden}
+.landscape{
+ position:absolute;bottom:0;left:63.66%;transform:translateX(-63.66%);
+ width:max(100vw,min(250vh,290vw));width:max(100vw,min(250dvh,290vw));
+ aspect-ratio:1983/793
+}
+.landscape img{display:block;width:100%}
+.verse{
+ position:absolute;right:max(4.6%,calc(var(--seal-size) - 1em + 3vw));top:5%;
+ font-size:clamp(16px,min(2vw,2.7vh),30px);width:3.05em;height:5.85em;
+ --seal-size:clamp(32px,1.86em,50px)
+}
+.verse .first-line{position:absolute;inset:0;transform:translateY(-.45em)}
+.verse .first-line .brush{clip-path:inset(0 0 0 50%)}
+.verse > .brush{clip-path:inset(0 50% 0 0)}
+.brush{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .11em #ffefd4) drop-shadow(0 0 .18em #ffefd4)}
+.seal{position:absolute;left:56%;top:calc(100% + .18em);width:calc(var(--seal-size) * .85);transform:rotate(-1.5deg)}
+@media(max-aspect-ratio: 6/5){
+ .landscape{left:32%;mask-image:linear-gradient(transparent,#000 18%)}
+ .verse{font-size:clamp(18px,4.8vw,26px);top:8%;right:9%}
+}
+@media(min-aspect-ratio:5/2){
+ .landscape{width:250vh;width:250dvh;left:auto;right:0;transform:none;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+}
+@media(prefers-color-scheme:dark){
+ body{background:#142928}
+ .landscape img{mix-blend-mode:luminosity;opacity:.45}
+ .landscape{background:#142928}
+ .landscape:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#142928aa,transparent 48%,#14292833)}
+ .landscape:after{z-index:2;content:"";position:absolute;top:24.1%;left:63.66%;width:2.66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff5d3;box-shadow:0 0 20px 6px #ffedb968,0 0 70px 20px #f7daa144}
+ .brush{filter:invert(1) sepia(.27) drop-shadow(0 1px .12em #122220) drop-shadow(0 0 .19em #122220)}
+}
+</style>
 </head>
 <body>
-<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
- <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></symbol>
-</svg>
-<header>
- <div class="wrap bar">
-  <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="45" height="38">ruoye-ruolan</a>
-  <nav id="nav">
-   <a href="#home" class="active">Home</a>
-   <a href="#about">About</a>
-   <a href="#engineering">Engineering</a>
-   <a href="#research">Research</a>
-   <a href="#projects">Projects</a>
-   <a href="#notes">Notes</a>
-  </nav>
-  <div class="switches">
-   <a class="github" href="https://github.com/ruoye-ruolan" aria-label="GitHub profile" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
-   <button id="mode" aria-label="Toggle color theme">
-    <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-   </button>
-   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
-  </div>
- </div>
-</header>
 <main>
- <section class="hero" id="home">
-  <div class="painting" aria-hidden="true"><span class="moonlight"></span></div>
+  <div class="landscape">
+   <img src="assets/river-skiff.png" alt="A traveler carrying a sword stands on a covered boat beneath misty mountains.">
+  </div>
   <div class="verse" lang="zh-Hans" role="img" title="李白《渡荆门送别》" aria-label="李白《渡荆门送别》：山随平野尽，江入大荒流。 印章：葉嵐。">
    <div class="first-line">
     <img class="brush" src="assets/verse.png" alt="山随平野尽">
@@ -46,151 +53,6 @@
    </div>
    <img class="brush" src="assets/verse.png" alt="江入大荒流">
   </div>
-  <div class="wrap intro">
-   <h1>ruoye-ruolan</h1>
-   <p class="role">Bioinformatics &amp; Full-Stack Engineer</p>
-  </div>
-  <a class="scroll-down" href="#about" aria-label="Scroll to About me"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
- </section>
- <section class="wrap block" id="about">
-  <div class="section-title"><small>01 / Profile</small><h2>About me</h2></div>
-  <div class="bio">
-   <p class="lede">I build scientific software, from interactive data visualizations to backend services that keep analyses running when workers restart.</p>
-   <p>I use Python and R to study biological data, React to build research interfaces, and Go and Rust to develop services and command-line tools. One question connects my work across the stack: can a researcher reproduce a figure weeks after they first made it?</p>
-  </div>
- </section>
- <section class="wrap block" id="engineering">
-  <div class="section-title"><small>02 / Full-stack engineering</small><h2>Scientific figure workspace</h2></div>
-  <div class="case">
-   <div class="brief">
-    <p class="lede">What should a researcher get back when they reopen a figure after its source file expires?</p>
-    <p>I designed the editor and built the services behind it. The browser saves column mappings and display settings separately from the upload. When the file expires, the researcher can restore those choices, replace the data and redraw the figure.</p>
-    <dl class="stack">
-     <div><dt>Interface</dt><dd>React · TypeScript</dd></div>
-     <div><dt>API &amp; jobs</dt><dd>Go · Gin · PostgreSQL</dd></div>
-     <div><dt>Rendering</dt><dd>R · Python</dd></div>
-     <div><dt>Testing</dt><dd>Playwright · GitHub Actions</dd></div>
-    </dl>
-    <p class="caption">Anonymized project. The interactive demo uses fictional data.</p>
-   </div>
-   <figure class="demo">
-    <figcaption>
-     <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4M3 20h18M8 15v-4m5 4V5m5 10V8" /></svg>Figure editor</strong>
-     <span id="fileState">Sample loaded</span>
-    </figcaption>
-    <div class="canvas">
-     <div class="plot-controls">
-      <div class="views" role="group" aria-label="Chart type">
-       <button type="button" id="matrix" aria-pressed="true">Heatmap</button>
-       <button type="button" id="bars" aria-pressed="false">Means</button>
-      </div>
-      <select id="order" aria-label="Group order"><option value="original">As uploaded</option><option value="descending">Highest first</option><option value="ascending">Lowest first</option></select>
-     </div>
-     <div class="plot-heading"><span>Group</span><output id="reading">Select a cell to see its value</output><span>Mean</span></div>
-     <div class="plot" aria-label="Example values by group"></div>
-     <div class="missing" hidden><strong>Source file unavailable</strong><span>Your chart settings are still here.</span></div>
-     <div class="legend"><span id="scale">12 values per group</span><span>0 <i></i> 100</span></div>
-     <div class="demo-actions">
-      <button type="button" id="reopen">Reopen without file</button>
-      <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>Reset</button>
-     </div>
-     <p id="feedback" role="status">Try a different chart or order, then reopen without the file.</p>
-    </div>
-   </figure>
-  </div>
-  <div class="architecture">
-   <div class="arch-head"><h3>Inside the system</h3><span>Explore each layer</span></div>
-   <div class="pipeline" role="group" aria-label="Engineering decisions">
-    <button aria-pressed="true" aria-controls="editor">
-     <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M11 11v16M7 8h1M15 22l4-5 3 2 4-5"/></svg>
-     <span><small>01 / Interface</small>Figure editor</span>
-    </button>
-    <svg><use href="#arrow"/></svg>
-    <button aria-pressed="false" aria-controls="queue">
-     <svg viewBox="0 0 32 32"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/></svg>
-     <span><small>02 / Services</small>Job queue</span>
-    </button>
-    <svg><use href="#arrow"/></svg>
-    <button aria-pressed="false" aria-controls="render">
-     <svg viewBox="0 0 32 32"><path d="M4 3v25h25M9 22v-6m6 6V9m6 13V5m6 17V12"/></svg>
-     <span><small>03 / Compute</small>Rendering</span>
-    </button>
-    <svg><use href="#arrow"/></svg>
-    <button aria-pressed="false" aria-controls="replay">
-     <svg viewBox="0 0 32 32"><path d="M4 4v9h9M4 13a12 12 0 1 1 2 10M16 9v8l5 3"/></svg>
-     <span><small>04 / Testing</small>Recovery</span>
-    </button>
-   </div>
-   <div class="decision" id="editor"><h4>Keep edits reversible</h4><p>I built controls for mapping columns and reordering groups. A researcher can undo a change to one group order without losing the other settings or editing the original table.</p></div>
-   <div class="decision" id="queue" hidden><h4>Recover interrupted jobs</h4><p>I implemented time-limited job claims in PostgreSQL. When a worker shuts down, it returns unfinished work to the queue and preserves the attempt record. I tested the case where a worker claims a job just as shutdown begins.</p></div>
-   <div class="decision" id="render" hidden><h4>Preserve the original table</h4><p>I built the Go service that prepares an in-memory view of a long table for plotting. Both immediate requests and queued jobs can use that view. The uploaded file stays intact for the next figure.</p></div>
-   <div class="decision" id="replay" hidden><h4>Test the return visit</h4><p>I wrote Playwright tests for reopening saved analyses. If an input expires, the editor asks for a replacement. Replacing one file clears its warning while leaving any other missing inputs visible.</p></div>
-  </div>
- </section>
- <section class="wrap block" id="research">
-  <div class="section-title"><small>03 / Research</small><h2>Research interests</h2></div>
-  <div class="studies">
-   <article><div class="drawing" id="helix"></div>
-    <h3>Bioinformatics</h3>
-    <p>How do sample annotations and batch effects change what we see in gene expression data?</p>
-   </article>
-   <article><div class="drawing" id="network"></div>
-    <h3>Graph neural networks</h3>
-    <p>How does the way we connect genes in a network shape what a graph model learns?</p>
-   </article>
-   <article><div class="drawing" id="cause"></div>
-    <h3>Causal inference</h3>
-    <p>Which assumptions let us move from an association in observational data to a causal interpretation?</p>
-   </article>
-  </div>
- </section>
- <section class="wrap block" id="projects">
-  <div class="section-title"><small>04 / Projects</small><h2>Open source</h2></div>
-  <div class="projects">
-   <a class="project" href="https://github.com/ruoye-ruolan/clip-bridge">
-    <div class="project-art terminal">
-     <svg viewBox="0 0 500 160" aria-hidden="true">
-      <g transform="translate(94 27)"><rect width="128" height="88" rx="7"/><path d="M-9 96h146M10 74l29-34 18 21 23-29 37 42z"/><circle cx="46" cy="24" r="7" class="sun-disc"/></g>
-      <path class="transfer" d="M236 75h44"/><path d="M273 68l7 7-7 7"/>
-      <g transform="translate(294 34)"><rect width="118" height="87" rx="7"/><path d="M0 19h118M10 10h1m7 0h1m7 0h1M15 38l11 10-11 10m19 0h14"/></g>
-     </svg>
-    </div>
-    <div class="project-copy"><small>Rust · SSH</small><h3>ClipBridge <svg><use href="#arrow"/></svg></h3><p>Paste a Mac screenshot into a remote Linux or WSL terminal over SSH while keeping the original on your clipboard.</p></div>
-   </a>
-   <a class="project" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">
-    <div class="project-art layers"><svg viewBox="0 0 500 160" id="layers" aria-hidden="true"></svg></div>
-    <div class="project-copy"><small>Python · LoRA</small><h3>LLM fine-tuning practice <svg><use href="#arrow"/></svg></h3><p>A collection of study notes and Python exercises on low-rank adaptation and retrieval-augmented generation.</p></div>
-   </a>
-  </div>
- </section>
- <section class="wrap block" id="notes">
-  <div class="section-title"><small>05 / Writing</small><h2>Field notes</h2></div>
-  <details><summary><span>Why a retry button can be the wrong fix</span></summary>
-   <p>A plot can fail because a worker stopped or because its input disappeared. Both failures may look the same in a browser. Only the first can be fixed by running the same request again.</p>
-   <p>I separate the two cases at the API boundary. The job queue can recover interrupted work. A missing input needs a different response. The editor keeps the column mapping, points to the missing file and lets the user replace it without rebuilding the entire figure.</p>
-  </details>
-  <details><summary><span>When a sample table silently changes the result</span></summary>
-   <p>Imagine two files with the same three samples. An expression matrix lists A, B, C, while a sample table lists B, A, C. Joining by row position silently swaps two labels. No dimensions change, so a plot can look perfectly ordinary.</p>
-   <p>Check that both sets of identifiers are unique and identical, then reorder the annotations by ID. Save that mapping alongside the figure so that a future reader can trace each point back to its sample.</p>
-  </details>
-  <details><summary><span>What counts as a neighbor in a graph?</span></summary>
-   <p>A graph connecting similar expression profiles and one connecting known interactions can contain exactly the same genes. Their edges answer different questions. A neighbor in the first graph has a similar pattern. A neighbor in the second has a documented interaction.</p>
-   <p>When comparing models, hold the split and node features fixed and vary only the edge rule. This helps separate the effect of graph construction from changes in model architecture.</p>
-  </details>
-  <details><summary><span>Why a remote terminal can’t see a local screenshot</span></summary>
-   <p>A remote shell receives the file path you paste. That path belongs to the laptop, while the process trying to open it runs on another machine. A screenshot held only in the clipboard may not even have a path.</p>
-   <p>ClipBridge transfers a copy of the image over SSH, keeping the original on the Mac. This separates two jobs that look like one gesture: moving the bytes and asking the remote tool to use them.</p>
-  </details>
- </section>
- <section class="wrap block" id="stats">
-  <div class="section-title"><small>06 / Activity</small><h2>GitHub activity</h2></div>
-   <div class="stats">
-    <img data-card="activity" alt="GitHub contribution calendar" width="400" height="254" loading="lazy">
-    <img data-card="languages" alt="Languages by bytes" width="400" height="254" loading="lazy">
-   </div>
-   <a class="more" href="https://github.com/ruoye-ruolan#github-overview">All GitHub statistics ↗</a>
- </section>
 </main>
-<footer><div class="wrap foot"><a href="https://github.com/ruoye-ruolan">© ruoye-ruolan ↗</a><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>
