@@ -282,20 +282,20 @@ footer{background:var(--tint)}
 /* Two brush-written lines, read from right to left. */
 @font-face{font-family:Verse;src:url(assets/verse.woff2?v=2) format("woff2");font-display:swap}
 .verse{
- position:absolute;right:4.6%;top:3.5%;display:flex;flex-direction:row-reverse;gap:.48em;
+ position:absolute;--seal-size:clamp(32px,1.86em,50px);right:max(4.6%,calc(var(--seal-size) + .42em + 2.6vw));top:3.5%;display:flex;flex-direction:row-reverse;gap:.48em;
  font:clamp(19px,1.55vw,29px)/1 Verse,serif;color:#2c302a;
  text-shadow:0 0 .25em #fff4e0,0 0 .55em #fff4e0;
 }
 .verse span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em}
 .verse span+span{margin-top:.68em}
 .verse .seal{
- position:absolute;right:calc(100% + .42em);bottom:.25em;
- width:clamp(32px,1.86em,50px);height:auto;transform:rotate(-1.5deg)
+ position:absolute;left:calc(100% + .42em);bottom:.25em;
+ width:var(--seal-size);height:auto;transform:rotate(-1.5deg)
 }
 .dark .verse{color:#fff4dc;text-shadow:0 1px .24em #122220,0 0 .6em #122220}
 @media(max-width:850px){.verse{top:auto;bottom:34vw;font-size:clamp(16px,2.75vw,22px)}}
 @media(max-width:550px){.verse{bottom:45vw;font-size:clamp(14px,4vw,20px)}}
-@media(max-width:355px){
+@media(max-width:385px){
  .intro{padding-bottom:calc(62vw + 48px)}
  .verse{bottom:calc(62vw - 3.8em)}
 }
