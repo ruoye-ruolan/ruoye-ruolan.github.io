@@ -33,8 +33,8 @@ nav a.active,nav a:hover,.switches button:hover,footer a:hover,summary:hover,.ro
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--paper),transparent 12%);z-index:-1}
 .intro{padding-block:60px 78px}
 .overline,small{font:500 12px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.overline{display:flex;align-items:center;gap:14px;color:var(--red);font-weight:600}
-.overline:before{content:"";height:1px;width:38px;background:currentColor}
+.overline{display:flex;align-items:center;gap:6px;color:var(--red);font-weight:600}
+.overline:before{content:"";height:1px;width:38px;margin-right:8px;background:currentColor}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--serif)}
 h1{font-size:clamp(72px,7.2vw,122px);font-weight:500;letter-spacing:-.048em;line-height:1.2;display:flex;align-items:center;gap:.23em;margin:10px 0 4px}
@@ -105,8 +105,8 @@ footer{padding:36px 0;justify-content:space-between;font-size:14px}
  .summary{max-width:30em}
 }
 @media(max-width:550px){
- .overline{font-size:10px;gap:10px}
- .overline:before{width:24px}
+ .overline{font-size:clamp(10px,2.7vw,12px);gap:4px;letter-spacing:.1em}
+ .overline:before{width:20px;margin-right:4px}
  .intro{padding-top:38px;padding-bottom:62vw}
  .painting{height:62vw}
  h1{font-size:14.4vw;margin-top:13px}
@@ -123,6 +123,7 @@ footer{padding:36px 0;justify-content:space-between;font-size:14px}
  .switches button{min-width:34px}
  #about .bio{font-size:16px}
 }
+@media(max-width:370px){.overline:before{display:none}.overline{letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
  *{transition:none!important}
