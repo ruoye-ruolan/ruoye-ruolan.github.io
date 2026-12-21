@@ -291,7 +291,7 @@ footer{background:var(--tint)}
 .verse span+span{margin-top:.68em}
 .verse .seal{
  position:absolute;left:0;top:calc(100% + .2em);
- width:var(--seal-size);height:auto;transform:rotate(-1.5deg)
+ width:calc(var(--seal-size) * .85);height:auto;transform:rotate(-1.5deg)
 }
 .dark .verse{color:#fff4dc;text-shadow:0 1px .24em #122220,0 0 .6em #122220}
 @media(max-width:850px){.verse{top:auto;bottom:calc(34vw + 1em);font-size:clamp(16px,2.75vw,22px)}}
