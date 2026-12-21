@@ -30,7 +30,7 @@ nav a.active,nav a:hover,.switches button:hover,footer a:hover,summary:hover,.mo
 .dark .sun{display:block}
 .hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(490px,39vw,700px);background:var(--mist);overflow:hidden}
 .painting{position:absolute;inset:0;z-index:-2;background-size:100% 100%;background-position:center}
-.painting:before{content:"";position:absolute;inset:0;background-image:url(assets/ink-traveler.png);background-position:inherit;background-size:inherit;background-repeat:no-repeat}
+.painting:before{content:"";position:absolute;inset:0;background-image:url(assets/river-skiff.png);background-position:inherit;background-size:inherit;background-repeat:no-repeat}
 .dark .painting:before{background-blend-mode:luminosity;background-color:#274344;opacity:.52}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--paper),transparent 12%);z-index:-1}
 .intro{padding-block:54px 72px}
