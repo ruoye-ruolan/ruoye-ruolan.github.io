@@ -280,20 +280,19 @@ footer{background:var(--tint)}
 }
 
 /* Two brush-written lines, read from right to left. */
-@font-face{font-family:Verse;src:url(assets/verse.woff2?v=2) format("woff2");font-display:swap}
 .verse{
- position:absolute;--seal-size:clamp(32px,1.86em,50px);right:max(4.6%,calc(var(--seal-size) - 1em + 3vw));top:3.5%;display:flex;flex-direction:row-reverse;gap:.48em;
- font:clamp(19px,1.55vw,29px)/1 Verse,serif;color:#2c302a;
- text-shadow:0 0 .25em #fff4e0,0 0 .55em #fff4e0;
+ position:absolute;--seal-size:clamp(32px,1.86em,50px);right:max(4.6%,calc(var(--seal-size) - 1em + 3vw));top:3.5%;
+ font-size:clamp(19px,1.55vw,29px);width:3.05em;height:5.85em;
 }
-.verse span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em}
-.verse span:first-child{position:relative;align-self:flex-start}
-.verse span+span{margin-top:.68em}
+.verse .brush{
+ display:block;width:100%;height:100%;
+ filter:drop-shadow(0 0 .11em #ffefd4) drop-shadow(0 0 .18em #ffefd4)
+}
 .verse .seal{
- position:absolute;left:0;top:calc(100% + .2em);
+ position:absolute;left:56%;top:calc(100% + .18em);
  width:calc(var(--seal-size) * .85);height:auto;transform:rotate(-1.5deg)
 }
-.dark .verse{color:#fff4dc;text-shadow:0 1px .24em #122220,0 0 .6em #122220}
+.dark .verse .brush{filter:invert(1) sepia(.27) drop-shadow(0 1px .12em #122220) drop-shadow(0 0 .19em #122220)}
 @media(max-width:850px){.verse{top:auto;bottom:calc(34vw + 1em);font-size:clamp(16px,2.75vw,22px)}}
 @media(max-width:550px){.verse{bottom:calc(45vw + 1.15em);font-size:clamp(14px,4vw,20px)}}
 @media(max-width:385px){
