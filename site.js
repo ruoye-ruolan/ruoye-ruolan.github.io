@@ -11,7 +11,6 @@ const pref = (key, value) => {
 };
 
 function loadStats() {
-  if (!$('#stats').open) return;
   const theme = root.classList.contains('dark') ? 'dark' : 'light';
   for (const image of all('[data-card]')) {
     image.hidden = false;
@@ -19,7 +18,6 @@ function loadStats() {
     image.src = profile + image.dataset.card + '-' + theme + '.svg';
   }
 }
-$('#stats').addEventListener('toggle', loadStats);
 function displayTheme(theme) {
   root.classList.toggle('dark', theme === 'dark');
   loadStats();
@@ -52,7 +50,7 @@ document.addEventListener('keydown', e => {
 const links = all('nav a');
 function updateNav() {
   const bottom = scrollY + innerHeight >= root.scrollHeight - 3;
-  const active = bottom ? links.at(-1) : links.filter(a => $(a.hash).getBoundingClientRect().top <= 110).at(-1);
+  const active = bottom || $('#stats').getBoundingClientRect().top <= 110 ? null : links.filter(a => $(a.hash).getBoundingClientRect().top <= 110).at(-1);
   for (const a of links) {
     a.classList.toggle('active', a === active);
     if (a === active) a.setAttribute('aria-current', 'location');
@@ -181,7 +179,6 @@ $('#reset').onclick = () => {
   showSource(true, initialFeedback);
 };
 drawGroups();
-loadStats();
 
 for (const button of all('.pipeline button')) {
   button.onclick = () => {

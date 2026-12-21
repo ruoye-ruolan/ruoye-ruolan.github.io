@@ -7,8 +7,8 @@
 <meta name="description" content="ruoye-ruolan is a bioinformatics and full-stack engineer. Explore scientific visualization, full-stack design with React and Go, and open-source tools.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/river-skiff.png" as="image">
-<link rel="stylesheet" href="site.css?v=19">
-<script src="site.js?v=5" defer></script>
+<link rel="stylesheet" href="site.css?v=20">
+<script src="site.js?v=6" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,13 +20,14 @@
   <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="45" height="38">ruoye-ruolan</a>
   <nav id="nav">
    <a href="#home" class="active">Home</a>
+   <a href="#about">About</a>
    <a href="#engineering">Engineering</a>
    <a href="#research">Research</a>
    <a href="#projects">Projects</a>
    <a href="#notes">Notes</a>
-   <a href="#about">About</a>
   </nav>
   <div class="switches">
+   <a class="github" href="https://github.com/ruoye-ruolan" aria-label="GitHub profile" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
    <button id="mode" aria-label="Toggle color theme">
     <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
@@ -46,17 +47,20 @@
    <img class="brush" src="assets/verse.png" alt="江入大荒流">
   </div>
   <div class="wrap intro">
-   <div class="overline">Bioinformatics &amp; <span>Full-Stack Engineer</span></div>
    <h1>ruoye-ruolan</h1>
-   <p class="summary">I build scientific software, from interactive data visualizations to backend services that keep analyses running when workers restart.</p>
-   <div class="actions">
-    <a class="primary" href="#engineering"><span>Explore my work</span><svg><use href="#arrow"/></svg></a>
-    <a class="secondary" href="https://github.com/ruoye-ruolan"><svg><use href="#github"/></svg>GitHub</a>
-   </div>
+   <p class="role">Bioinformatics &amp; Full-Stack Engineer</p>
+  </div>
+  <a class="scroll-down" href="#about" aria-label="Scroll to About me"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ </section>
+ <section class="wrap block" id="about">
+  <div class="section-title"><small>01 / Profile</small><h2>About me</h2></div>
+  <div class="bio">
+   <p class="lede">I build scientific software, from interactive data visualizations to backend services that keep analyses running when workers restart.</p>
+   <p>I use Python and R to study biological data, React to build research interfaces, and Go and Rust to develop services and command-line tools. One question connects my work across the stack: can a researcher reproduce a figure weeks after they first made it?</p>
   </div>
  </section>
  <section class="wrap block" id="engineering">
-  <div class="section-title"><small>01 / Full-stack engineering</small><h2>Scientific figure workspace</h2></div>
+  <div class="section-title"><small>02 / Full-stack engineering</small><h2>Scientific figure workspace</h2></div>
   <div class="case">
    <div class="brief">
     <p class="lede">What should a researcher get back when they reopen a figure after its source file expires?</p>
@@ -124,7 +128,7 @@
   </div>
  </section>
  <section class="wrap block" id="research">
-  <div class="section-title"><small>02 / Research</small><h2>Research interests</h2></div>
+  <div class="section-title"><small>03 / Research</small><h2>Research interests</h2></div>
   <div class="studies">
    <article><div class="drawing" id="helix"></div>
     <h3>Bioinformatics</h3>
@@ -141,7 +145,7 @@
   </div>
  </section>
  <section class="wrap block" id="projects">
-  <div class="section-title"><small>03 / Projects</small><h2>Open source</h2></div>
+  <div class="section-title"><small>04 / Projects</small><h2>Open source</h2></div>
   <div class="projects">
    <a class="project" href="https://github.com/ruoye-ruolan/clip-bridge">
     <div class="project-art terminal">
@@ -160,7 +164,7 @@
   </div>
  </section>
  <section class="wrap block" id="notes">
-  <div class="section-title"><small>04 / Writing</small><h2>Field notes</h2></div>
+  <div class="section-title"><small>05 / Writing</small><h2>Field notes</h2></div>
   <details><summary><span>Why a retry button can be the wrong fix</span></summary>
    <p>A plot can fail because a worker stopped or because its input disappeared. Both failures may look the same in a browser. Only the first can be fixed by running the same request again.</p>
    <p>I separate the two cases at the API boundary. The job queue can recover interrupted work. A missing input needs a different response. The editor keeps the column mapping, points to the missing file and lets the user replace it without rebuilding the entire figure.</p>
@@ -178,16 +182,13 @@
    <p>ClipBridge transfers a copy of the image over SSH, keeping the original on the Mac. This separates two jobs that look like one gesture: moving the bytes and asking the remote tool to use them.</p>
   </details>
  </section>
- <section class="wrap block" id="about">
-  <div class="section-title"><small>05 / Profile</small><h2>About me</h2></div>
-  <p class="bio">I’m ruoye-ruolan. I use Python and R to study biological data, React to build research interfaces, and Go and Rust to develop services and command-line tools. My interests meet in a practical question: can someone reproduce a figure weeks after they first made it?</p>
-  <details id="stats" open><summary><span>GitHub activity and languages</span></summary>
+ <section class="wrap block" id="stats">
+  <div class="section-title"><small>06 / Activity</small><h2>GitHub activity</h2></div>
    <div class="stats">
     <img data-card="activity" alt="GitHub contribution calendar" width="400" height="254" loading="lazy">
     <img data-card="languages" alt="Languages by bytes" width="400" height="254" loading="lazy">
    </div>
    <a class="more" href="https://github.com/ruoye-ruolan#github-overview">All GitHub statistics ↗</a>
-  </details>
  </section>
 </main>
 <footer><div class="wrap foot"><a href="https://github.com/ruoye-ruolan">© ruoye-ruolan ↗</a><a href="#home">Back to top ↑</a></div></footer>
