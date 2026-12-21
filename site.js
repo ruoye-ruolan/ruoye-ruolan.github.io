@@ -35,26 +35,6 @@ $('#mode').onclick = () => {
   pref('theme', theme);
 };
 
-const translations = all('[data-en]').map(e => [e, e.innerHTML, e.dataset.en]);
-const labels = all('[data-label]').map(e => [e, e.ariaLabel, e.dataset.label]);
-const title = document.title;
-function displayLanguage(lang) {
-  root.lang = lang;
-  const en = lang === 'en';
-  document.title = en ? 'ruoye-ruolan · Bioinformatics Engineer' : title;
-  for (const [el, chinese, english] of translations) el.innerHTML = en ? english : chinese;
-  for (const [el, chinese, english] of labels) el.ariaLabel = en ? english : chinese;
-  $('#language').textContent = en ? '中' : 'EN';
-  $('#language').ariaLabel = en ? '切换至中文' : 'Switch to English';
-}
-displayLanguage(pref('lang') || 'zh-CN');
-$('#language').onclick = () => {
-  const lang = root.lang === 'en' ? 'zh-CN' : 'en';
-  displayLanguage(lang);
-  pref('lang', lang);
-  updateNav();
-};
-
 function setMenu(open) {
   $('#nav').classList.toggle('open', open);
   $('#menu').setAttribute('aria-expanded', String(open));
