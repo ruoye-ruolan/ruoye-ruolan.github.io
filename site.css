@@ -280,7 +280,7 @@ footer{background:var(--tint)}
 }
 
 /* Two brush-written lines, read from right to left. */
-@font-face{font-family:Verse;src:url(assets/verse.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Verse;src:url(assets/verse.woff2?v=2) format("woff2");font-display:swap}
 .verse{
  position:absolute;right:4.6%;top:3.5%;display:flex;flex-direction:row-reverse;gap:.48em;
  font:clamp(19px,1.55vw,29px)/1 Verse,serif;color:#2c302a;
