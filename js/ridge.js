@@ -88,7 +88,7 @@ function build() {
     make('stop', { offset: 1, class: 'peak', 'stop-opacity': 0 }, gradient);
     const veil = make('path', { class: 'veil' });
     const body = make('path', { fill: `url(#mist${i})` });
-    const crest = make('path', { class: 'crest', 'stroke-opacity': .35 + nearness * .65, 'stroke-width': 1 + nearness * 1.2 });
+    const crest = make('path', { class: 'crest', 'stroke-opacity': .55 + nearness * .45, 'stroke-width': 1 + nearness * 1.2 });
     make('text', { x: view.left - 18, y: base - 3, class: 'row', 'text-anchor': 'end' }).textContent = type;
     const sun = make('circle', { r: 6.5, class: 'mean' });
     return { base, veil, body, crest, sun };

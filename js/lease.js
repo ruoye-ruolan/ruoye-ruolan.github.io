@@ -167,8 +167,10 @@ function render() {
     const node = demo.querySelectorAll('[data-worker]')[i];
     const busy = worker.state === 'working' || worker.state === 'frozen';
     node.dataset.state = worker.state;
-    node.classList.toggle('stale', busy && !(job.status === 'processing' && job.attempt === worker.attempt));
-    set(node.querySelector('span'), busy ? `${worker.state}, attempt ${worker.attempt}` : worker.state);
+    // A worker still busy on an attempt the job has moved past. Said in words, not only in red.
+    const stale = busy && !(job.status === 'processing' && job.attempt === worker.attempt);
+    node.classList.toggle('stale', stale);
+    set(node.querySelector('span'), busy ? `${worker.state}, attempt ${worker.attempt}${stale ? ', no longer current' : ''}` : worker.state);
     node.querySelector('i').style.transform = `scaleX(${busy ? worker.done / WORK : 0})`;
   });
   buttons.submit.textContent = job ? 'Start again' : 'Submit a job';

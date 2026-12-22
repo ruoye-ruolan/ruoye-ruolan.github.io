@@ -4,21 +4,31 @@
 @font-face{font-family:AS;src:url(assets/alegreya-sans-500.woff2) format("woff2");font-display:swap;font-weight:500}
 @font-face{font-family:AS;src:url(assets/alegreya-sans-700.woff2) format("woff2");font-display:swap;font-weight:600 800}
 
-/* The page is the painting's own sheet of paper. Red belongs to the sun, the
-   seal and the one mark in a figure that matters; links and controls are ink. */
+/* The palette is a landscape painter's box, matched to the painting above.
+   Ink (mo) is for words, rules and the river. Indigo (hua qing) is for data,
+   controls and things that worked. Cinnabar (zhu sha) is for the seal and the
+   one mark in a figure that matters. Umber (zhe shi) only tints sunk paper. */
 :root{
  color-scheme:light;
- --paper:#fcf4e4;--sheet:#fffaf0;--ink:#1d2f2b;--soft:#4a5d57;--line:#1d2f2b2e;--wash:#1d2f2b0d;
- --peak:#1f3b35;--red:#b0361f;--good:#2f6350;--on-red:#fff5e7;
- --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+ --paper:#fcf2e4;--sheet:#fffaf2;--wash:#8975601f;
+ --ink:#24221e;--soft:#5b564c;--line:#24221e2e;
+ --indigo:#31536c;--good:var(--indigo);
+ --cinnabar:#ba3825;--on-cinnabar:#fff5e7;--red:var(--cinnabar);
+ --halo:#fdeeda;--moon:#fff5d3;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .31 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
  --serif:EB,Georgia,serif;--sans:AS,"Gill Sans",system-ui,sans-serif;
  --measure:1240px;--gutter:clamp(20px,6vw,96px);--edge:max(var(--gutter),calc((100vw - var(--measure)) / 2))
 }
+/* Night is ink thinned with indigo. The seal keeps its cinnabar; marks and red
+   text are the same pigment lit, so they stay readable on dark paper. */
 :root[data-theme=dark]{
  color-scheme:dark;
- --paper:#0f1d1d;--sheet:#172a28;--ink:#f1ebdd;--soft:#b3c5be;--line:#f1ebdd30;--wash:#f1ebdd0f;
- --peak:#a9c4ba;--red:#f39478;--good:#9ccfb6;--on-red:#142928;
- --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")
+ --paper:#10171d;--sheet:#19222a;--wash:#efe8da0f;
+ --ink:#efe8da;--soft:#b4b3ac;--line:#efe8da2e;
+ --indigo:#8fb0c8;
+ --red:#ea6f58;
+ --halo:#10171d;--moon:#f8ecd2;--night:#1a2b37;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .88 0 0 0 0 .9 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -30,9 +40,10 @@ h2{font-size:clamp(31px,3.3vw,50px)}
 h3{font-size:clamp(23px,1.8vw,28px)}
 p{text-wrap:pretty}
 img{max-width:100%}
-a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 42%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--indigo) 26%,transparent);color:var(--ink)}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
@@ -49,7 +60,7 @@ button{cursor:pointer}
 #theme{width:44px;height:44px;margin-left:-8px;padding:12px;border:0;background:none}
 #theme svg{display:block;width:20px;fill:currentColor}
 [data-theme=dark] .moon,[data-theme=light] .sun{display:none}
-[data-theme=dark] .sun{fill:#fff5d3}
+[data-theme=dark] .sun{fill:var(--moon)}
 html:not(.js) #theme{display:none}
 
 /* The painter's signature closes every page. */
@@ -78,10 +89,10 @@ legend{float:left;margin:9px 12px 0 0;padding:0}
 fieldset label{position:relative;cursor:pointer}
 fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 fieldset span{display:block;padding:9px 11px;border-bottom:2px solid transparent;color:var(--soft)}
-fieldset input:checked + span{border-color:var(--ink);color:var(--ink)}
+fieldset input:checked + span{border-color:var(--indigo);color:var(--ink)}
 fieldset input:focus-visible + span{outline:2px solid var(--ink)}
 .slide{display:flex;align-items:center;gap:14px}
-input[type=range]{accent-color:var(--peak);width:min(220px,46vw);height:30px}
+input[type=range]{accent-color:var(--indigo);width:min(220px,46vw);height:30px}
 
 /* Case studies */
 .lead{padding-top:clamp(40px,7vw,110px)}
@@ -135,10 +146,10 @@ data{text-decoration:underline;text-decoration-color:var(--red);text-decoration-
 .workers{list-style:none;display:grid;gap:8px}
 .workers li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--wash);overflow:hidden}
 .workers :is(b,span){position:relative;z-index:1}
-.workers i{position:absolute;inset:0;background:var(--good);opacity:.24;transform-origin:left;transform:scaleX(0)}
-.workers [data-state=frozen]{color:var(--soft)}
+.workers i{position:absolute;inset:0;background:var(--good);opacity:.34;transform-origin:left;transform:scaleX(0)}
 .workers [data-state=frozen] i{background:var(--soft)}
-.workers .stale span{color:var(--red)}
+/* Words stay in ink; the bar and a red edge carry the state. */
+.workers .stale{box-shadow:inset 4px 0 0 var(--red)}
 .workers .stale i{background:var(--red)}
 .write{margin-top:24px}
 .write pre{margin-top:6px;font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:3.3em}
@@ -150,7 +161,7 @@ data{text-decoration:underline;text-decoration-color:var(--red);text-decoration-
 
 .method{margin:22px 0 14px;color:var(--soft)}
 .method label{color:var(--ink);font-weight:600}
-select{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;margin:0 8px}
+select{background:var(--paper);border:1px solid var(--soft);border-radius:3px;padding:8px 10px;margin:0 8px}
 #gate table{min-width:640px;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
 #gate :is(th,td){border:1px solid var(--line);padding:0}
 #gate table input{width:100%;border:0;background:none;padding:10px;text-align:right}
@@ -169,13 +180,13 @@ select{background:var(--paper);border:1px solid var(--line);border-radius:3px;pa
 .sheet .terms{font:400 clamp(20px,1.7vw,25px)/1.4 var(--serif);margin:8px 0 20px;max-width:28em;padding-right:0}
 .sheet dl{display:flex;flex-wrap:wrap;gap:12px 40px;margin-bottom:26px}
 .sheet dd{font-weight:600;font-variant-numeric:tabular-nums}
-.stamp{border:0;background:var(--red);color:var(--on-red);padding:13px 22px;border-radius:3px;font-weight:600}
+.stamp{border:0;background:var(--cinnabar);color:var(--on-cinnabar);padding:13px 22px;border-radius:3px;font-weight:600}
 .stamp:hover{filter:brightness(1.1)}
 .stamp + .chop + .actions{margin-top:14px}
 .chop{
  position:absolute;right:clamp(16px,4vw,56px);top:clamp(14px,2.6vw,34px);display:none;padding:10px 13px 11px;
- background:#ba3825;color:#fff5e7;font:600 clamp(18px,2vw,27px)/1 var(--serif);border-radius:4px;transform:rotate(-4deg);
- box-shadow:inset 0 0 0 3px #ba3825,inset 0 0 0 4.5px #fff5e7
+ background:var(--cinnabar);color:var(--on-cinnabar);font:600 clamp(18px,2vw,27px)/1 var(--serif);border-radius:4px;transform:rotate(-4deg);
+ box-shadow:inset 0 0 0 3px var(--cinnabar),inset 0 0 0 4.5px var(--on-cinnabar)
 }
 .stamped .chop{display:block;animation:press .28s cubic-bezier(.2,.9,.3,1)}
 .stamped .terms{padding-right:clamp(0px,14vw,190px)}

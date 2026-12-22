@@ -8,6 +8,9 @@ function stored() {
 
 function show(theme) {
   document.documentElement.dataset.theme = theme;
+  // The browser's own chrome follows the page's choice, not only the system's.
+  const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+  for (const meta of document.querySelectorAll('meta[name=theme-color]')) meta.content = paper;
   button.setAttribute('aria-label', theme === 'dark' ? 'Switch to day' : 'Switch to night');
 }
 

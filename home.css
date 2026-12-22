@@ -24,13 +24,13 @@
 .verse .first-line{position:absolute;inset:0;transform:translateY(-.45em)}
 .verse .first-line .brush{clip-path:inset(0 0 0 50%)}
 .verse > .brush{clip-path:inset(0 50% 0 0)}
-.brush{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .11em #ffefd4) drop-shadow(0 0 .18em #ffefd4)}
+.brush{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .11em var(--halo)) drop-shadow(0 0 .18em var(--halo))}
 .seal{position:absolute;left:56%;top:calc(100% + .18em);width:calc(var(--seal-size) * .85);transform:rotate(-1.5deg)}
 [data-theme=dark] .landscape img{mix-blend-mode:luminosity;opacity:.45}
-[data-theme=dark] .landscape{background:#142928}
-[data-theme=dark] .landscape:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#142928aa,transparent 48%,#14292833)}
-[data-theme=dark] .landscape:after{z-index:2;content:"";position:absolute;top:24.1%;left:63.66%;width:2.66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff5d3;box-shadow:0 0 20px 6px #ffedb968,0 0 70px 20px #f7daa144}
-[data-theme=dark] .brush{filter:invert(1) sepia(.27) drop-shadow(0 1px .12em #122220) drop-shadow(0 0 .19em #122220)}
+[data-theme=dark] .landscape{background:var(--night)}
+[data-theme=dark] .landscape:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(color-mix(in srgb,var(--night) 67%,transparent),transparent 48%,color-mix(in srgb,var(--night) 20%,transparent))}
+[data-theme=dark] .landscape:after{z-index:2;content:"";position:absolute;top:24.1%;left:63.66%;width:2.66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--moon);box-shadow:0 0 20px 6px #ffedb968,0 0 70px 20px #f7daa144}
+[data-theme=dark] .brush{filter:invert(1) sepia(.27) drop-shadow(0 1px .12em var(--halo)) drop-shadow(0 0 .19em var(--halo))}
 [data-theme=dark] .hero:before{content:"";position:absolute;inset:0;z-index:1;background:var(--grain),linear-gradient(90deg,var(--paper) 0%,transparent 65%);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
  /* Light on the water. By night the same layer carries the dusk. */
@@ -66,7 +66,8 @@
    and open paper on the other; js/river.js draws the water through the open side. */
 .course{position:relative;isolation:isolate}
 .river{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:visible}
-.river path{fill:none;stroke:var(--ink);stroke-linecap:round}
+/* Water is drawn in thinned indigo, as it is washed in on a painting. */
+.river path{fill:none;stroke:var(--indigo);stroke-linecap:round}
 .skiff{color:var(--ink)}
 .skiff .hull{fill:currentColor;stroke:none}
 .skiff .awning{fill:color-mix(in srgb,currentColor 20%,var(--paper));stroke:currentColor;stroke-width:1.2}
@@ -109,16 +110,22 @@ html:not(.js) .figures :is(svg,.controls,output){display:none}
 .plates figcaption{grid-column:1/-1;margin-top:6px}
 .plates svg{display:block;width:100%;height:auto;overflow:visible}
 .plates span{display:block;font:500 16px/1.3 var(--sans);margin-top:6px}
-.plates .axis,.plates .guide,.plates .step,.plates .tick{fill:none;stroke:var(--ink)}
+.plates .axis,.plates .guide{fill:none;stroke:var(--ink)}
+.plates .step,.plates .tick{stroke:var(--indigo)}
 .plates .axis{stroke-width:.9;opacity:.55}
 .plates .guide{stroke-width:.7;stroke-dasharray:3 4;opacity:.4}
-.plates .ink,.plates .faint,.plates [class^=d]{fill:var(--ink)}
+/* Indigo against cinnabar: the usual pair for down and up, control and case. */
+.plates .ink,.plates [class^=d]{fill:var(--indigo)}
+.plates .faint{fill:var(--ink)}
 .plates .faint{opacity:.24}
 .plates .red{fill:var(--red)}
 .plates .step{stroke-width:1.7;stroke-linejoin:round;fill:none}
 .plates .tick{stroke-width:1;fill:none}
 .plates .red:is(.step,.tick){stroke:var(--red)}
-.plates .d1{opacity:.92}.plates .d2{opacity:.6}.plates .d3{opacity:.38}.plates .d4{opacity:.22}
+/* Five clusters told apart by more than strength of ink. */
+.plates .d1{opacity:.95}.plates .d2{opacity:.6}
+.plates .d3{fill:var(--soft);opacity:.85}
+.plates .d4{fill:none;stroke:var(--indigo);stroke-width:.9}
 
 /* The questions each project had to answer, with the short answer */
 .asked{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.4vw,34px) clamp(28px,4vw,60px);margin-top:clamp(32px,3.4vw,50px)}
@@ -140,8 +147,8 @@ html:not(.js) .figures :is(svg,.controls,output){display:none}
 .slip + .slip .half{left:0}
 .half b{
  position:absolute;top:10px;width:132px;padding:8px 0 9px;text-align:center;
- background:#ba3825;color:#fff5e7;font:600 23px/1 var(--serif);border-radius:4px;transform:rotate(-4deg);
- box-shadow:inset 0 0 0 3px #ba3825,inset 0 0 0 4.5px #fff5e7
+ background:var(--cinnabar);color:var(--on-cinnabar);font:600 23px/1 var(--serif);border-radius:4px;transform:rotate(-4deg);
+ box-shadow:inset 0 0 0 3px var(--cinnabar),inset 0 0 0 4.5px var(--on-cinnabar)
 }
 .slip:first-child .half b{left:8px}
 .slip + .slip .half b{left:-66px}
@@ -162,16 +169,16 @@ html:not(.js) .figures :is(svg,.controls,output){display:none}
 
 /* Figures */
 .ridge svg,#network svg{display:block;width:100%;height:auto;overflow:visible}
-.peak{stop-color:var(--peak)}
+.peak{stop-color:var(--indigo)}
 .veil{fill:var(--paper)}
-.crest{fill:none;stroke:var(--peak);stroke-linejoin:round}
-.mean{fill:var(--red)}
+.crest{fill:none;stroke:var(--indigo);stroke-linejoin:round}
+.mean{fill:var(--red);stroke:var(--paper);stroke-width:2}
 .ridge text{font:400 18px var(--sans);fill:var(--ink)}
 .ridge .tick{fill:var(--soft);font-size:16px}
 .ridge [data-layout=narrow] :is(text,.tick){font-size:27px}
 .bank .controls{margin-top:12px}
 .bank figure > output{display:block;font:italic 400 clamp(20px,1.5vw,23px)/1.35 var(--serif);margin-top:16px;min-height:2.7em;max-width:33em}
-#network svg{max-width:680px;color:var(--peak)}
+#network svg{max-width:680px;color:var(--indigo)}
 .reset{border:1px solid var(--ink);background:none;padding:8px 14px;border-radius:3px}
 .reset:hover{background:var(--ink);color:var(--paper)}
 

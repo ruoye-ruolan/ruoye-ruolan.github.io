@@ -140,7 +140,8 @@ function wordBoxes(frame) {
   const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.nodeValue.trim()) continue;
+    // Text kept only for screen readers takes up no paper.
+    if (!node.nodeValue.trim() || node.parentElement.closest('.hush')) continue;
     range.selectNodeContents(node);
     for (const box of range.getClientRects()) {
       if (box.width > 1 && box.height > 1) boxes.push({ x: box.left - frame.left, y: box.top - frame.top, width: box.width, height: box.height });
