@@ -22,7 +22,7 @@ nav{gap:clamp(20px,2.5vw,44px);font-size:14px;font-weight:500}
 .name h1{font-weight:500;font-size:clamp(58px,6.3vw,106px);letter-spacing:-.052em}
 .name p{font:500 clamp(13px,1.16vw,20px)/1.5 var(--sans);letter-spacing:.03em;margin:.72em 0 0 .25em;color:var(--soft);display:flex;align-items:center;gap:14px}
 .name p:before{content:"";height:1px;width:34px;background:var(--red)}
-.verse{top:7%;font-size:clamp(15px,min(1.6vw,2.3svh),26px)}
+.verse{top:3%;font-size:min(clamp(15px,min(1.6vw,2.3svh),26px),var(--hero) * .039)}
 [data-theme=dark] .hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--paper) 0%,transparent 65%);pointer-events:none}
 .verse{z-index:2}
 .hero:after{z-index:1}
@@ -110,13 +110,14 @@ footer a{margin-left:auto}
  .plot-tools output{grid-column:1/-1}
  .sources article+article{border-top:1px solid var(--line);padding-top:28px}
 }
+@media(min-aspect-ratio:6/5){.verse{--seal-size:clamp(26px,1.86em,50px)}}
 @media(max-aspect-ratio:6/5){
  .hero{--hero:clamp(370px,min(70vw + 150px,54svh),610px)}
  .name{top:8%;transform:none}
  .name h1{font-size:clamp(36px,9.6vw,68px)}
  .name p{max-width:none;font-size:clamp(12px,2.6vw,17px);margin-top:10px}
  .name p:before{display:none}
- .verse{top:9%;font-size:clamp(15px,4vw,22px)}
+ .verse{top:5%;font-size:clamp(15px,4vw,22px)}
  [data-theme=dark] .hero:before{display:none}
 }
 @media(max-width:680px){
