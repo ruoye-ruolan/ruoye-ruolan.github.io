@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An assistant that asks before it runs, by ruoye-ruolan</title>
+<meta name="description" content="A research assistant that drafts an analysis plan, waits for approval of that exact plan, and fills its report from stored results.">
+<link rel="canonical" href="https://ruoye-ruolan.github.io/work/research-assistant/">
+<meta property="og:title" content="An assistant that asks before it runs, by ruoye-ruolan">
+<meta property="og:description" content="A research assistant that drafts an analysis plan, waits for approval of that exact plan, and fills its report from stored results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruoye-ruolan.github.io/work/research-assistant/">
+<meta property="og:image" content="https://ruoye-ruolan.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preload" href="/assets/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/js/theme.js"></script>
+<script type="module" src="/js/plan.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <a class="brand" href="/">ruoye-ruolan</a>
+ <nav aria-label="Main">
+  <a href="/#work">Work</a>
+  <a href="/#open-source">Open source</a>
+  <a href="https://github.com/ruoye-ruolan">GitHub</a>
+ </nav>
+ <button id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><circle class="sun" cx="12" cy="12" r="7"/></svg></button>
+</header>
+<main id="main" class="case">
+<div class="wrap lead">
+ <h1>An assistant that asks before it runs</h1>
+ <p class="statement">A language model is good at turning a question into a plan. It should not be the one to approve the plan, judge the statistics or type the numbers.</p>
+ <dl class="layers">
+  <div><dt>Model</dt><dd>Reads the question, asks if it is ambiguous, drafts a plan and later writes the prose of the report.</dd></div>
+  <div><dt>Code</dt><dd>Judges whether the analysis is sound, checks every job against the approved plan and fills in the numbers.</dd></div>
+  <div><dt>Person</dt><dd>Approves one exact plan, or doesn’t.</dd></div>
+  <div><dt>Status</dt><dd>Written in Go and tested, not yet released. I set the architecture and directed the build. AI coding agents wrote and reviewed much of the code. The full workflows have run on the real analysis engines with a scripted stand-in for the model.</dd></div>
+ </dl>
+</div>
+
+<section id="approval">
+ <div class="wrap">
+  <h2>What exactly does a person approve?</h2>
+  <p>A prompt before every tool call teaches people to click yes. One general approval can be reused after the plan has changed. I wanted neither.</p>
+  <p>Here a person approves a whole plan once. The approval is tied to that revision, to the version of the data they were shown, and to a single-use token that lasts five minutes. Every job the assistant then requests is checked against it.</p>
+  <p>Before anyone is asked, code checks that the statistics can work. The plan below can’t. Repair it, then stamp it.</p>
+ </div>
+ <div class="wide demo" id="plan">
+  <div class="fields">
+   <label>Samples <b data-samples>120</b><input type="range" name="samples" min="2" max="600" value="120"></label>
+   <label>Genes kept <select name="genes"><option value="all">all 5,000</option><option value="500">top 500</option><option value="100">top 100</option><option value="50">top 50</option></select></label>
+   <label>Components <select name="method"><option value="mle">maximum likelihood</option><option value="variance">90% of the variance</option><option value="two">2</option></select></label>
+  </div>
+  <div class="stop" data-stop hidden>
+   <h3>Stopped before approval</h3>
+   <p data-why></p>
+   <div class="actions" data-repairs></div>
+  </div>
+  <div class="sheet" data-sheet>
+   <h3 tabindex="-1" data-title>Analysis plan</h3>
+   <p class="terms" data-terms></p>
+   <dl>
+    <div><dt>Revision</dt><dd data-revision></dd></div>
+    <div><dt>Fingerprint</dt><dd data-hash></dd></div>
+    <div><dt>Data</dt><dd data-data></dd></div>
+    <div><dt>Limit</dt><dd>2 jobs</dd></div>
+   </dl>
+   <button type="button" class="stamp" data-act="approve" data-approve>Approve this plan</button>
+   <span class="chop" aria-hidden="true">Approved</span>
+   <div class="actions" data-tamper>
+    <button type="button" data-act="data">Change the data first</button>
+    <button type="button" data-act="wait">Wait five minutes</button>
+   </div>
+   <ol class="steps" data-steps hidden><li>Run the analysis</li><li>Draw the figure</li><li>Write the report</li></ol>
+   <div class="report" data-report hidden><h3>Report</h3><p data-text></p></div>
+  </div>
+  <p class="notice" data-notice role="status"></p>
+  <p class="caption">A simulation with made-up results. No model is called. Underlined numbers in the report come from stored results.</p>
+ </div>
+ <div class="wrap">
+  <h3>Where that rule came from</h3>
+  <p>One of our own test cases made the same mistake on a public cohort of 588 samples and 60,616 genes. It passed every check we had, and then the engine rejected the job. A person would have approved something that could not work.</p>
+  <p>It became one of sixteen named rules. A rule only refuses on what it knows, so an upload of unknown size is let through. In review we found a gap: two choices, each fine alone, could combine into the same bad request. Every combination a plan offers is now judged.</p>
+ </div>
+</section>
+
+<section id="numbers">
+ <div class="wrap">
+  <h2>How do you stop a model from inventing a number?</h2>
+  <p>Asking it to be careful guarantees nothing. So the model never supplies the numbers. It writes a reference to a stored result, and the platform fills in the value.</p>
+  <p>That leaves the words around the numbers, which can still be wrong. A second pass, with no model involved, reads each sentence against the stored results.</p>
+ </div>
+ <div class="wide scroll" tabindex="0" role="region" aria-label="Examples of checked sentences">
+ <table class="plain verdicts">
+  <thead><tr><th scope="col">Draft sentence</th><th scope="col">What the check finds</th><th scope="col">What the reader sees</th></tr></thead>
+  <tbody>
+   <tr><td>gene_2 changes by <data value="-1.8">−1.8</data> log2 units in cases.</td><td data-label="Check">The number is a stored result.</td><td data-label="Reader sees">The sentence as written</td></tr>
+   <tr><td>gene_2 is higher in cases, at <data value="-1.8">−1.8</data> log2 units.</td><td data-label="Check">“Higher” contradicts a negative value.</td><td data-label="Reader sees">Nothing. The sentence is removed.</td></tr>
+   <tr><td>The effect held in about 70 patients.</td><td data-label="Check">70 matches no stored result.</td><td data-label="Reader sees">The sentence without its number</td></tr>
+   <tr><td>gene_2 is probably lower in severe disease.</td><td data-label="Check">A direction with no result behind it.</td><td data-label="Reader sees">The sentence, labelled as inference</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="wrap">
+  <p>Only a paragraph that passes untouched is marked as verified. The mark means that the text agrees with the results. It can’t show that the biology is right.</p>
+ </div>
+</section>
+
+<section id="twice" class="wrap">
+ <h2>How do you know a crash won’t run the same job twice?</h2>
+ <p>The assistant can die after asking for a job and before writing down the answer. A second copy takes over, while the first may still be sending. Each request therefore carries its own identity and proof of who holds the run, and the platform checks both.</p>
+ <p>Hand-written tests only cover the crashes you think of. So the project has a harness that kills running copies of the service, loses replies and expires leases on random schedules.</p>
+ <dl class="tally">
+  <div><dt>random schedules in each of two tests</dt><dd>10,000</dd></div>
+  <div><dt>requests from workers that had lost the run, all refused</dt><dd>16,631</dd></div>
+  <div><dt>jobs accepted twice</dt><dd>0</dd></div>
+ </dl>
+ <p class="caption">From a recorded run in December 2026.</p>
+</section>
+
+<section class="wrap">
+ <h2>What is still open</h2>
+ <p>The assistant has not been measured with a live model, so I make no claim about how often its plans are good. Among other checks before release, domain experts still need to review its word lists and adversarial test questions. It stays switched off until all of them are done.</p>
+</section>
+
+<p class="wrap next"><a href="/work/analysis-platform/">Next: the platform it runs on</a></p>
+</main>
+<footer>
+ <img src="/assets/ye-lan.svg?v=2" alt="Seal of ruoye-ruolan" width="46" height="46">
+ <p>ruoye-ruolan<br><a href="https://github.com/ruoye-ruolan">github.com/ruoye-ruolan</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A platform for genomics analysis, by ruoye-ruolan</title>
+<meta name="description" content="Four engineering questions from a genomics analysis platform: stale workers, slow engines, bad input and saved figures.">
+<link rel="canonical" href="https://ruoye-ruolan.github.io/work/analysis-platform/">
+<meta property="og:title" content="A platform for genomics analysis, by ruoye-ruolan">
+<meta property="og:description" content="Four engineering questions from a genomics analysis platform: stale workers, slow engines, bad input and saved figures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruoye-ruolan.github.io/work/analysis-platform/">
+<meta property="og:image" content="https://ruoye-ruolan.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preload" href="/assets/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/js/theme.js"></script>
+<script type="module" src="/js/lease.js"></script>
+<script type="module" src="/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <a class="brand" href="/">ruoye-ruolan</a>
+ <nav aria-label="Main">
+  <a href="/#work">Work</a>
+  <a href="/#open-source">Open source</a>
+  <a href="https://github.com/ruoye-ruolan">GitHub</a>
+ </nav>
+ <button id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><circle class="sun" cx="12" cy="12" r="7"/></svg></button>
+</header>
+<main id="main" class="case">
+<div class="wrap lead">
+ <h1>A platform for genomics analysis</h1>
+ <p class="statement">Researchers bring expression data and leave with statistics and figures. In between sit four languages, a job queue and many ways to be quietly wrong.</p>
+ <dl class="layers">
+  <div><dt>Interface</dt><dd>React and TypeScript. I wrote the pasted-table reader, the undo history and the large interactive scatter plots.</dd></div>
+  <div><dt>Service</dt><dd>Go, PostgreSQL and Redis. I wrote the job queue, the overload handling and the render cache.</dd></div>
+  <div><dt>Analysis</dt><dd>R and Python. I wrote the differential expression, survival and single-cell pipelines.</dd></div>
+  <div><dt>Team</dt><dd>A colleague started most of the R figure renderers, wrote most of the Chinese translation and shared the parameter panel with me.</dd></div>
+ </dl>
+</div>
+
+<section id="late-worker">
+ <div class="wrap">
+  <h2>What if a worker everyone gave up on finishes anyway?</h2>
+  <p>Analyses run for minutes, so they go through a queue. A worker claims a job by taking a lease and renews it with a heartbeat. If the heartbeats stop, the lease runs out and another worker takes over.</p>
+  <p>The first worker may only have been frozen. When it wakes, it still believes the job is its own. For months, even after I added leases, that late result could overwrite whatever had happened since, including a cancellation.</p>
+  <p>Now every result a worker writes names the attempt it belongs to. If the job has moved on, the write matches no rows. Freeze a worker below, wait for the takeover, then wake it.</p>
+ </div>
+ <div class="wide demo" id="lease">
+  <div class="actions">
+   <button type="button" data-do="submit">Submit a job</button>
+   <button type="button" data-do="freeze" aria-disabled="true">Freeze the worker</button>
+   <button type="button" data-do="wake" aria-disabled="true">Wake it</button>
+   <button type="button" data-do="deploy" aria-disabled="true">Deploy a new version</button>
+   <button type="button" data-do="cancel" aria-disabled="true">Cancel the job</button>
+  </div>
+  <div class="bench">
+   <dl class="job">
+    <div><dt>Job</dt><dd data-status>no job</dd></div>
+    <div><dt>Attempt</dt><dd data-attempt>–</dd></div>
+    <div><dt>Lease left</dt><dd data-left>–</dd></div>
+    <div><dt>Clock</dt><dd data-clock>0:00</dd></div>
+   </dl>
+   <div class="track" aria-hidden="true"><i data-leasebar></i></div>
+   <ul class="workers">
+    <li data-worker><b>Worker A</b><span>idle</span><i></i></li>
+    <li data-worker><b>Worker B</b><span>idle</span><i></i></li>
+    <li data-worker><b>Worker C</b><span>idle</span><i></i></li>
+   </ul>
+   <div class="write"><h3>Last final write</h3><pre><code data-sql>No write yet.</code></pre><p data-rows></p></div>
+  </div>
+  <div class="events"><h3>What happened</h3><ol data-log></ol><p class="hush" data-say role="status"></p></div>
+  <p class="caption">A simulation that runs 40 times faster than real time, with a 6 minute lease and a heartbeat every 2 minutes. No jobs leave your browser.</p>
+ </div>
+ <div class="wrap">
+  <h3>A deploy should not count as a failure</h3>
+  <p>Each claim uses up one of three attempts, so that a job which keeps crashing its worker is eventually stopped. Counted naively, three deploys in a row would also fail a perfectly healthy job.</p>
+  <p>The two exits are therefore treated differently. A worker that shuts down cleanly hands its job back and the limit goes up by one. A worker that vanishes gets no such credit. Try both above.</p>
+ </div>
+</section>
+
+<section id="slow-engine" class="wrap">
+ <h2>Is a slow engine a broken engine?</h2>
+ <p>A circuit breaker stops sending work to a service that keeps failing. Ours counted timeouts as failures. Under heavy load, requests waited, waiting requests timed out, and the timeouts opened the breaker. Being busy had become being down.</p>
+ <p>I split the outcomes into three.</p>
+ <table class="plain">
+  <thead><tr><th scope="col">The engine</th><th scope="col">Is judged</th><th scope="col">So the service</th></tr></thead>
+  <tbody>
+   <tr><td>answers, or rejects a bad request</td><td>healthy</td><td>carries on</td></tr>
+   <tr><td>times out</td><td>full</td><td>sends 10% fewer requests at once, down to a quarter of the limit</td></tr>
+   <tr><td>crashes or can’t be reached</td><td>faulty</td><td>counts it toward opening the breaker</td></tr>
+  </tbody>
+ </table>
+ <p>Timeouts reach the breaker only when the service is already sending as little as it is allowed to. Heavy load now slows the queue instead of stopping it.</p>
+</section>
+
+<section id="refuse">
+ <div class="wrap">
+  <h2>When should a statistics tool refuse your data?</h2>
+  <p>Give a differential expression method normalised values where it expects raw counts and it may crash deep inside a library. Worse, it may return a p-value.</p>
+  <p>Our own table builder once made this worse. It rounded fractions, averaged repeats and filled gaps with zero. A colleague replaced those repairs with refusals that name the gene and sample. I then extended the gate so that each of the four methods declares what it accepts.</p>
+  <p>It has a limit. DESeq2 refuses any fraction, but edgeR and limma-voom have to accept fractional counts, so numbers alone can’t reveal that a table was normalised. Edit any cell to try it.</p>
+ </div>
+ <div class="wide demo" id="gate">
+  <div class="actions">
+   <button type="button" data-example="clean">Clean counts</button>
+   <button type="button" data-example="normalised">Normalised values</button>
+   <button type="button" data-example="missing">Missing value</button>
+   <button type="button" data-example="duplicate">Repeated sample</button>
+   <button type="button" data-example="empty">Empty sample</button>
+  </div>
+  <p class="method"><label>Method <select><option>DESeq2</option><option>edgeR</option><option>limma-voom</option><option>limma</option></select></label> <span>accepts <span data-needs>integer counts</span></span></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Expression table"><table></table></div>
+  <output data-tone="good"></output>
+  <p class="caption">Made-up genes and counts. This demo stops at the checks and computes no statistics.</p>
+ </div>
+ <div class="wrap">
+  <h3>Refusing the wrong engine</h3>
+  <p>One of the two engines used to receive a request for one trajectory method, run a different one and report success. That request is now an error that says which engine can do what was asked. When a method fails partway, the engine may still fall back to a simpler ordering, and the result says so.</p>
+ </div>
+</section>
+
+<section id="missing-data" class="wrap">
+ <h2>What should a saved figure do once its data is gone?</h2>
+ <p>A figure in someone’s history can outlive the table it was drawn from. Redrawing it from whatever is left looks helpful. But a plot can fill an empty setting by guessing from column names, so a column that happens to be called “size” would start scaling the points. The reader would get a different figure with no warning.</p>
+ <p>So the page never redraws on its own in that case. If the figure came from an upload whose layout is known to fit, it restores the settings and waits for the researcher to press the button. Otherwise it says the figure can’t be redrawn. A dropped connection is not mistaken for missing data.</p>
+</section>
+
+<section class="wrap">
+ <h2>How do you know a check can fail?</h2>
+ <p>Figures drawn in the browser, in R and in Python share one set of colours, and a script fails if a renderer hardcodes a new one. For a while it called several files clean that were not. It stripped comments first, and in R and Python a comment starts with a hash. So does a hex colour. The script was deleting the evidence before it looked.</p>
+ <p>Fixing it uncovered 43 violations that had always been there. The script even had tests that planted a violation and expected a complaint. They planted it in TypeScript, so they stayed green. A check needs a planted failure in every language it reads.</p>
+</section>
+
+<p class="wrap next"><a href="/work/research-assistant/">Next: an assistant that asks before it runs</a></p>
+</main>
+<footer>
+ <img src="/assets/ye-lan.svg?v=2" alt="Seal of ruoye-ruolan" width="46" height="46">
+ <p>ruoye-ruolan<br><a href="https://github.com/ruoye-ruolan">github.com/ruoye-ruolan</a></p>
+</footer>
+</body>
+</html>

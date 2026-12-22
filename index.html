@@ -2,57 +2,124 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ruoye-ruolan</title>
-<link rel="icon" href="assets/mark.svg">
-<style>
-body{margin:0;background:#fff5e7}
-main{position:relative;height:100vh;height:100dvh;overflow:hidden}
-.landscape{
- position:absolute;bottom:0;left:63.66%;transform:translateX(-63.66%);
- width:max(100vw,min(250vh,290vw));width:max(100vw,min(250dvh,290vw));
- aspect-ratio:1983/793
-}
-.landscape img{display:block;width:100%}
-.verse{
- position:absolute;right:max(4.6%,calc(var(--seal-size) - 1em + 3vw));top:5%;
- font-size:clamp(16px,min(2vw,2.7vh),30px);width:3.05em;height:5.85em;
- --seal-size:clamp(32px,1.86em,50px)
-}
-.verse .first-line{position:absolute;inset:0;transform:translateY(-.45em)}
-.verse .first-line .brush{clip-path:inset(0 0 0 50%)}
-.verse > .brush{clip-path:inset(0 50% 0 0)}
-.brush{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .11em #ffefd4) drop-shadow(0 0 .18em #ffefd4)}
-.seal{position:absolute;left:56%;top:calc(100% + .18em);width:calc(var(--seal-size) * .85);transform:rotate(-1.5deg)}
-@media(max-aspect-ratio: 6/5){
- .landscape{left:32%;mask-image:linear-gradient(transparent,#000 18%)}
- .verse{font-size:clamp(18px,4.8vw,26px);top:8%;right:9%}
-}
-@media(min-aspect-ratio:5/2){
- .landscape{width:250vh;width:250dvh;left:auto;right:0;transform:none;mask-image:linear-gradient(90deg,transparent,#000 25%)}
-}
-@media(prefers-color-scheme:dark){
- body{background:#142928}
- .landscape img{mix-blend-mode:luminosity;opacity:.45}
- .landscape{background:#142928}
- .landscape:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#142928aa,transparent 48%,#14292833)}
- .landscape:after{z-index:2;content:"";position:absolute;top:24.1%;left:63.66%;width:2.66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff5d3;box-shadow:0 0 20px 6px #ffedb968,0 0 70px 20px #f7daa144}
- .brush{filter:invert(1) sepia(.27) drop-shadow(0 1px .12em #122220) drop-shadow(0 0 .19em #122220)}
-}
-</style>
+<title>ruoye-ruolan, bioinformatics and full-stack engineer</title>
+<meta name="description" content="I build software for genomics research, from the queue that runs an analysis to the figure that comes out of it.">
+<link rel="canonical" href="https://ruoye-ruolan.github.io/">
+<meta property="og:title" content="ruoye-ruolan, bioinformatics and full-stack engineer">
+<meta property="og:description" content="I build software for genomics research, from the queue that runs an analysis to the figure that comes out of it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruoye-ruolan.github.io/">
+<meta property="og:image" content="https://ruoye-ruolan.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preload" href="/assets/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/js/theme.js"></script>
+<script type="module" src="/js/ridge.js"></script>
 </head>
-<body>
-<main>
-  <div class="landscape">
-   <img src="assets/river-skiff.png" alt="A traveler carrying a sword stands on a covered boat beneath misty mountains.">
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <nav aria-label="Main">
+  <a href="/#work">Work</a>
+  <a href="/#open-source">Open source</a>
+  <a href="https://github.com/ruoye-ruolan">GitHub</a>
+ </nav>
+ <button id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><circle class="sun" cx="12" cy="12" r="7"/></svg></button>
+</header>
+<main id="main">
+<section class="hero">
+ <picture class="landscape">
+  <source srcset="/assets/river-skiff.webp" type="image/webp">
+  <img src="/assets/river-skiff.png" width="1983" height="793" fetchpriority="high" alt="A traveler carrying a sword stands on a covered boat beneath misty mountains.">
+ </picture>
+ <div class="name">
+  <h1>ruoye-ruolan</h1>
+  <p>Bioinformatics and <span class="keep">full-stack</span> engineer</p>
+ </div>
+ <div class="verse" lang="zh-Hans" role="img" title="李白《渡荆门送别》" aria-label="李白《渡荆门送别》：山随平野尽，江入大荒流。 印章：葉嵐。">
+  <div class="first-line">
+   <img class="brush" src="/assets/verse.webp" alt="">
+   <img class="seal" src="/assets/ye-lan.svg?v=2" alt="">
   </div>
-  <div class="verse" lang="zh-Hans" role="img" title="李白《渡荆门送别》" aria-label="李白《渡荆门送别》：山随平野尽，江入大荒流。 印章：葉嵐。">
-   <div class="first-line">
-    <img class="brush" src="assets/verse.png" alt="山随平野尽">
-    <img class="seal" src="assets/ye-lan.svg?v=2" alt="葉嵐">
-   </div>
-   <img class="brush" src="assets/verse.png" alt="江入大荒流">
+  <img class="brush" src="/assets/verse.webp" alt="">
+ </div>
+</section>
+
+<section class="wrap opening">
+ <p class="statement">I build software for genomics research, from the queue that runs an analysis to the figure that comes out of it.</p>
+ <p>Most of my work is in Go, TypeScript, Python and R, with Rust for command-line tools. The question I keep returning to is how a scientist can trust that a result is what its label says.</p>
+</section>
+
+<figure class="wide ridge" id="ridge">
+ <svg viewBox="0 0 1200 640" role="img" aria-label="Ridgeline plot of simulated gene expression"></svg>
+ <div class="controls">
+  <fieldset>
+   <legend>Signature</legend>
+   <label><input type="radio" name="signature" value="Interferon" checked><span>Interferon</span></label>
+   <label><input type="radio" name="signature" value="Myeloid"><span>Myeloid</span></label>
+   <label><input type="radio" name="signature" value="Cytotoxic"><span>Cytotoxic</span></label>
+   <label><input type="radio" name="signature" value="B lineage"><span>B lineage</span></label>
+  </fieldset>
+  <label class="slide">Smoothing <input type="range" min="0.05" max="0.6" step="0.01" value="0.07"></label>
+ </div>
+ <output></output>
+ <figcaption>These mountains are a ridgeline plot. Each ridge is the distribution of a gene signature score across 260 simulated immune cells of one type. A red sun marks the mean.</figcaption>
+</figure>
+
+<section class="wrap" id="work">
+ <h2>Work</h2>
+ <p class="aside">Both case studies come from one private, team-built product, so its name, code and data are left out. The demos are rebuilt for this site and use made-up data.</p>
+
+ <article class="entry">
+  <div>
+   <h3><a href="/work/analysis-platform/">A platform for genomics analysis</a></h3>
+   <p>Researchers upload expression data, run differential expression, survival or single-cell analyses, and leave with figures. A React app talks to a Go service, which hands the computing to R and Python.</p>
+   <p>I wrote the job system, the differential expression, survival and single-cell analyses, and much of the front end.</p>
   </div>
+  <ul class="questions">
+   <li><a href="/work/analysis-platform/#late-worker">What if a worker everyone gave up on finishes anyway?</a></li>
+   <li><a href="/work/analysis-platform/#slow-engine">Is a slow engine a broken engine?</a></li>
+   <li><a href="/work/analysis-platform/#refuse">When should a statistics tool refuse your data?</a></li>
+   <li><a href="/work/analysis-platform/#missing-data">What should a saved figure do once its data is gone?</a></li>
+  </ul>
+ </article>
+
+ <article class="entry">
+  <div>
+   <h3><a href="/work/research-assistant/">An assistant that asks before it runs</a></h3>
+   <p>A researcher asks a question. The assistant drafts an analysis plan, waits for approval of that exact plan, runs it, and writes a report whose numbers come from stored results.</p>
+   <p>It is a separate Go service beside the platform. I set the architecture and directed the build, with AI coding agents writing and reviewing much of the code. It is tested but not yet released.</p>
+  </div>
+  <ul class="questions">
+   <li><a href="/work/research-assistant/#approval">What exactly does a person approve?</a></li>
+   <li><a href="/work/research-assistant/#numbers">How do you stop a model from inventing a number?</a></li>
+   <li><a href="/work/research-assistant/#twice">How do you know a crash won’t run the same job twice?</a></li>
+  </ul>
+ </article>
+</section>
+
+<section class="wrap" id="open-source">
+ <h2>Open source</h2>
+ <article class="entry">
+  <div>
+   <h3><a href="https://github.com/ruoye-ruolan/clip-bridge">ClipBridge</a></h3>
+   <p>Copy a screenshot on a Mac and paste it as an image into a command-line tool running on a Linux or WSL machine over SSH. The original stays on the Mac clipboard.</p>
+   <p>Written in Rust, with native Mac packages and a guided setup.</p>
+  </div>
+  <pre class="session" aria-label="Commands to set up and use ClipBridge"><code>./install.sh
+clipbridge setup
+ssh dev-server
+claude
+<span># now paste the screenshot</span></code></pre>
+ </article>
+</section>
 </main>
+<footer>
+ <img src="/assets/ye-lan.svg?v=2" alt="Seal of ruoye-ruolan" width="46" height="46">
+ <p>ruoye-ruolan<br><a href="https://github.com/ruoye-ruolan">github.com/ruoye-ruolan</a></p>
+</footer>
 </body>
 </html>
