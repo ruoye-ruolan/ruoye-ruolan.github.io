@@ -16,18 +16,29 @@
 <link rel="icon" href="/assets/mark.svg">
 <link rel="preload" href="/assets/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=compact">
+<link rel="stylesheet" href="/portfolio.css">
+<script type="module" src="/js/portfolio.js"></script>
 <script type="module" src="/js/theme.js"></script>
 <script type="module" src="/js/ridge.js"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
- <nav aria-label="Main">
-  <a href="/#work">Work</a>
-  <a href="/#open-source">Open source</a>
-  <a href="https://github.com/ruoye-ruolan">GitHub</a>
- </nav>
+<header class="top">
+ <div class="wrap mast">
+  <a class="logo" href="#main" aria-label="Home"><img width="49" height="40" src="/assets/mark.svg" alt=""></a>
+  <nav id="menu" aria-label="Main">
+   <a href="#work">Work</a>
+   <a href="#research">Research</a>
+   <a href="#open-source">Open source</a>
+   <a href="#notes">Notes</a>
+   <a href="#about">About</a>
+  </nav>
+  <div class="tools">
+   <a class="github" aria-label="GitHub profile" href="https://github.com/ruoye-ruolan" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg></a>
  <button id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><circle class="sun" cx="12" cy="12" r="7"/></svg></button>
+   <button type="button" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+ </div>
 </header>
 <main id="main">
 <section class="hero">
@@ -37,7 +48,7 @@
  </picture>
  <div class="name">
   <h1>ruoye-ruolan</h1>
-  <p>Bioinformatics and <span class="keep">full-stack</span> engineer</p>
+  <p>Bioinformatics &amp; full-stack engineer</p>
  </div>
  <div class="verse" lang="zh-Hans" role="img" title="李白《渡荆门送别》" aria-label="李白《渡荆门送别》：山随平野尽，江入大荒流。 印章：葉嵐。">
   <div class="first-line">
@@ -48,13 +59,50 @@
  </div>
 </section>
 
-<section class="wrap opening">
- <p class="statement">I build software that takes genomics researchers from raw data to finished figures.</p>
- <p>Most of my work is in Go, TypeScript, Python and R, with Rust for command-line tools. The question I keep returning to is how a scientist can trust that a result is what its label says.</p>
+<section class="wrap band" id="work">
+ <div class="head"><h2>Selected work</h2>
+  <div class="layout" role="group" aria-label="Work layout">
+   <button type="button" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 20 20"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg></button>
+   <button type="button" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 20 20"><path d="M1 3h3v2H1zM7 3h12v2H7zM1 9h3v2H1zM7 9h12v2H7zM1 15h3v2H1zM7 15h12v2H7z"/></svg></button>
+  </div>
+ </div>
+ <div class="cases">
+  <article>
+   <a href="/work/analysis-platform/">
+    <div class="cover genomics"><span>Fig. 01</span><svg id="terrain" viewBox="0 0 580 250" aria-hidden="true"></svg></div>
+    <div class="case-text">
+     <div class="kicker">Full-stack engineering</div>
+     <h3>Genomics analysis platform</h3>
+     <p>I built the job queue, analysis pipelines and much of the React interface that researchers use to turn expression tables into figures.</p>
+     <div class="meta">React <i></i> Go <i></i> PostgreSQL <i></i> R <i></i> Python</div>
+    </div>
+   </a>
+  </article>
+  <article>
+   <a href="/work/research-assistant/">
+    <div class="cover assistant"><span>Fig. 02</span><svg id="plan" viewBox="0 0 580 250" aria-hidden="true"></svg></div>
+    <div class="case-text">
+     <div class="kicker">AI systems · Unreleased</div>
+     <h3>Research assistant</h3>
+     <p>I designed a service that lets a researcher approve an exact analysis plan before it runs. I directed the implementation and review with AI coding agents.</p>
+     <div class="meta">Go <i></i> Human approval <i></i> Report generation</div>
+    </div>
+   </a>
+  </article>
+ </div>
+ <p class="disclosure">Both case studies draw on one private team project. The interactive examples use fictional data.</p>
 </section>
-
-<figure class="wide ridge" id="ridge">
+<section class="wrap band" id="research">
+ <div class="head"><h2>Research &amp; visualization</h2></div>
+<figure class="ridge" id="ridge">
+ <div class="plot-view">
  <svg viewBox="0 0 1200 640" role="img" aria-label="Ridgeline plot of simulated gene expression"></svg>
+ <figcaption>Each ridge represents 260 simulated cells. The red dots mark the mean score for each cell type.</figcaption>
+ </div>
+ <div class="plot-tools">
+  <span class="kicker">Interactive figure</span>
+  <h3>Reading the ridgelines</h3>
+  <p>How much of a peak survives smoothing? Choose a signature, then change the bandwidth to see which peaks merge.</p>
  <div class="controls">
   <fieldset>
    <legend>Signature</legend>
@@ -65,61 +113,52 @@
   </fieldset>
   <label class="slide">Smoothing <input type="range" min="0.05" max="0.6" step="0.01" value="0.07"></label>
  </div>
- <output></output>
- <figcaption>These mountains are a ridgeline plot. Each ridge is the distribution of a gene signature score across 260 simulated immune cells of one type. A red sun marks the mean.</figcaption>
+ <output aria-live="polite"></output>
+ </div>
 </figure>
-
-<section class="wrap" id="work">
- <h2>Work</h2>
- <p class="aside">Both case studies come from one private, team-built product, so its name, code and data are left out. The demos are rebuilt for this site and use made-up data.</p>
-
- <article class="entry">
-  <div>
-   <h3><a href="/work/analysis-platform/">A platform for genomics analysis</a></h3>
-   <p>Researchers upload expression data, run differential expression, survival or single-cell analyses, and leave with figures. A React app talks to a Go service, which hands the computing to R and Python.</p>
-   <p>I wrote the job system, the differential expression, survival and single-cell analyses, and much of the front end.</p>
-  </div>
-  <ul class="questions">
-   <li><a href="/work/analysis-platform/#late-worker">What if a worker everyone gave up on finishes anyway?</a></li>
-   <li><a href="/work/analysis-platform/#slow-engine">Is a slow engine a broken engine?</a></li>
-   <li><a href="/work/analysis-platform/#refuse">When should a statistics tool refuse your data?</a></li>
-   <li><a href="/work/analysis-platform/#missing-data">What should a saved figure do once its data is gone?</a></li>
-  </ul>
- </article>
-
- <article class="entry">
-  <div>
-   <h3><a href="/work/research-assistant/">An assistant that asks before it runs</a></h3>
-   <p>A researcher asks a question. The assistant drafts an analysis plan, waits for approval of that exact plan, runs it, and writes a report whose numbers come from stored results.</p>
-   <p>It is a separate Go service beside the platform. I set the architecture and directed the build, with AI coding agents writing and reviewing much of the code. It is tested but not yet released.</p>
-  </div>
-  <ul class="questions">
-   <li><a href="/work/research-assistant/#approval">What exactly does a person approve?</a></li>
-   <li><a href="/work/research-assistant/#numbers">How do you stop a model from inventing a number?</a></li>
-   <li><a href="/work/research-assistant/#twice">How do you know a crash won’t run the same job twice?</a></li>
-  </ul>
- </article>
 </section>
-
-<section class="wrap" id="open-source">
- <h2>Open source</h2>
- <article class="entry">
-  <div>
-   <h3><a href="https://github.com/ruoye-ruolan/clip-bridge">ClipBridge</a></h3>
-   <p>Copy a screenshot on a Mac and paste it as an image into a command-line tool running on a Linux or WSL machine over SSH. The original stays on the Mac clipboard.</p>
-   <p>Written in Rust, with native Mac packages and a guided setup.</p>
+<section class="wrap band" id="open-source">
+ <div class="head"><h2>Open source</h2></div>
+ <div class="sources">
+  <article><div class="kicker">Rust · macOS · Linux</div><h3><a href="https://github.com/ruoye-ruolan/clip-bridge">ClipBridge</a></h3>
+   <p>Paste a Mac screenshot into a remote Linux or WSL terminal over SSH. The original stays on your clipboard.</p>
+   <a class="text-link" href="https://github.com/ruoye-ruolan/clip-bridge/releases">Native releases ↗</a>
+  </article>
+  <article><div class="kicker">Python · LoRA · RAG</div><h3><a href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">LLM fine-tuning practice</a></h3>
+   <p>My study plan for language model fine-tuning and retrieval-augmented generation, with Python exercises.</p>
+   <a class="text-link" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice/blob/master/plans/llm-finetuning-rag-learning-plan.md">Read the plan ↗</a>
+  </article>
+ </div>
+</section>
+<section class="wrap band" id="notes">
+ <div class="head"><h2>Field notes</h2></div>
+ <div class="filters" role="group" aria-label="Filter field notes">
+  <button aria-pressed="true">All</button><button aria-pressed="false">Systems</button><button aria-pressed="false">Data</button><button aria-pressed="false">AI</button>
+ </div>
+ <ul class="notes">
+  <li data-topic="Systems"><a href="/work/analysis-platform/#late-worker"><span class="kicker">Systems</span>What if a worker everyone gave up on finishes anyway?</a></li>
+  <li data-topic="Systems"><a href="/work/analysis-platform/#slow-engine"><span class="kicker">Systems</span>Is a slow engine a broken engine?</a></li>
+  <li data-topic="Data"><a href="/work/analysis-platform/#refuse"><span class="kicker">Data</span>When should a statistics tool refuse your data?</a></li>
+  <li data-topic="Data"><a href="/work/analysis-platform/#missing-data"><span class="kicker">Data</span>What should a saved figure do once its data is gone?</a></li>
+  <li data-topic="AI"><a href="/work/research-assistant/#approval"><span class="kicker">AI</span>What exactly does a person approve?</a></li>
+  <li data-topic="AI"><a href="/work/research-assistant/#numbers"><span class="kicker">AI</span>How do you stop a model from inventing a number?</a></li>
+  <li data-topic="Systems"><a href="/work/research-assistant/#twice"><span class="kicker">Systems</span>How do you know a crash won’t run the same job twice?</a></li>
+ </ul>
+</section>
+<section class="wrap band" id="about">
+ <div class="head"><h2>About me</h2></div>
+ <div class="about-copy">
+  <p>I build software that takes genomics researchers from raw data to finished figures.</p>
+  <div><p>I work in Go, TypeScript, Python and R, with Rust for command-line tools. I’m interested in how researchers can trace a result back to the exact data and decisions that produced it.</p>
+   <a class="text-link" href="https://github.com/ruoye-ruolan">Find me on GitHub ↗</a>
   </div>
-  <pre class="session" aria-label="Commands to set up and use ClipBridge"><code>./install.sh
-clipbridge setup
-ssh dev-server
-claude
-<span># now paste the screenshot</span></code></pre>
- </article>
+ </div>
 </section>
 </main>
-<footer>
- <img src="/assets/ye-lan.svg?v=2" alt="Seal of ruoye-ruolan" width="46" height="46">
- <p>ruoye-ruolan<br><a href="https://github.com/ruoye-ruolan">github.com/ruoye-ruolan</a></p>
+<footer class="wrap">
+ <img src="/assets/ye-lan.svg?v=2" alt="" width="34" height="34">
+ <span>ruoye-ruolan</span>
+ <a href="#main">Back to top ↑</a>
 </footer>
 </body>
 </html>
