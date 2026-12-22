@@ -8,7 +8,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const LAYOUTS = {
   wide: { width: 1200, height: 640, left: 150, right: 10, top: 210, bottom: 46, peak: 235 },
   middle: { width: 860, height: 640, left: 150, right: 8, top: 210, bottom: 46, peak: 220 },
-  narrow: { width: 600, height: 680, left: 172, right: 8, top: 200, bottom: 56, peak: 200 },
+  narrow: { width: 600, height: 680, left: 192, right: 8, top: 200, bottom: 56, peak: 200 },
 };
 
 const TYPES = ['Platelets', 'Dendritic cells', 'Monocytes', 'Plasma cells', 'B cells', 'NK cells', 'CD8 T cells', 'CD4 T cells'];
@@ -65,14 +65,16 @@ const make = (name, attributes, parent = svg) => {
   return node;
 };
 
-const small = matchMedia('(max-width: 600px)');
-const medium = matchMedia('(max-width: 1000px)');
+// The layout follows the space the figure is given, so its labels stay readable.
+const layoutFor = width => width < 520 ? 'narrow' : width < 1000 ? 'middle' : 'wide';
 let view, rows;
 
 const xAt = value => view.left + value / X_MAX * (view.width - view.left - view.right);
 
 function build() {
-  view = small.matches ? LAYOUTS.narrow : medium.matches ? LAYOUTS.middle : LAYOUTS.wide;
+  const layout = layoutFor(figure.clientWidth);
+  view = LAYOUTS[layout];
+  svg.dataset.layout = layout;
   svg.setAttribute('viewBox', `0 0 ${view.width} ${view.height}`);
   svg.replaceChildren();
   const gap = (view.height - view.top - view.bottom) / (TYPES.length - 1);
@@ -167,7 +169,11 @@ figure.addEventListener('change', event => {
   update(true);
 });
 slider.addEventListener('input', () => update(false));
-for (const query of [small, medium]) query.addEventListener('change', () => { build(); update(false); });
+new ResizeObserver(() => {
+  if (layoutFor(figure.clientWidth) === svg.dataset.layout) return;
+  build();
+  update(false);
+}).observe(figure);
 // Browsers may restore a previous choice on reload.
 signature = figure.querySelector('input[name=signature]:checked').value;
 build();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<script>var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}d.className='js';d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A platform for genomics analysis, by ruoye-ruolan</title>
 <meta name="description" content="Four engineering questions from a genomics analysis platform: stale workers, slow engines, bad input and saved figures.">
@@ -15,19 +15,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg">
 <link rel="preload" href="/assets/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=4">
 <script type="module" src="/js/theme.js"></script>
 <script type="module" src="/js/lease.js"></script>
 <script type="module" src="/js/gate.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
- <a class="brand" href="/">ruoye-ruolan</a>
+<header class="top">
  <nav aria-label="Main">
+  <a class="home" href="/">ruoye-ruolan</a>
   <a href="/#work">Work</a>
-  <a href="/#open-source">Open source</a>
-  <a href="https://github.com/ruoye-ruolan">GitHub</a>
+  <a href="/#figures">Figures</a>
+  <a href="https://github.com/ruoye-ruolan">GitHub <span aria-hidden="true">↗</span></a>
  </nav>
  <button id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><circle class="sun" cx="12" cy="12" r="7"/></svg></button>
 </header>
@@ -139,8 +139,7 @@
 <p class="wrap next"><a href="/work/research-assistant/">Next: an assistant that asks before it runs</a></p>
 </main>
 <footer>
- <img src="/assets/ye-lan.svg?v=2" alt="Seal of ruoye-ruolan" width="46" height="46">
- <p>ruoye-ruolan<br><a href="https://github.com/ruoye-ruolan">github.com/ruoye-ruolan</a></p>
+ <p class="signature"><img src="/assets/ye-lan.svg?v=2" alt="Seal of ruoye-ruolan" width="44" height="44"><span>ruoye-ruolan<br><a href="https://github.com/ruoye-ruolan">github.com/ruoye-ruolan</a></span></p>
 </footer>
 </body>
 </html>

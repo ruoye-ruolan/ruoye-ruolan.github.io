@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<script>var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}d.className='js';d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ruoye-ruolan, bioinformatics and full-stack engineer</title>
 <meta name="description" content="I build software that takes genomics researchers from raw data to finished figures.">
@@ -15,31 +15,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg">
 <link rel="preload" href="/assets/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=compact">
-<link rel="stylesheet" href="/portfolio.css?v=2">
-<link rel="stylesheet" href="/studio.css">
-<script type="module" src="/js/studio.js"></script>
+<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/home.css?v=4">
 <script type="module" src="/js/theme.js"></script>
 <script type="module" src="/js/ridge.js"></script>
+<script type="module" src="/js/home.js"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
- <div class="wrap mast">
-  <a class="logo" href="#main" aria-label="Home"><img width="49" height="40" src="/assets/mark.svg" alt=""></a>
-  <nav id="menu" aria-label="Main">
-   <a href="#work">Work</a>
-   <a href="#research">Visual lab</a>
-   <a href="#open-source">Code</a>
-   <a href="#notes">Notes</a>
-   <a href="#about">About</a>
-  </nav>
-  <div class="tools">
-   <a class="github" aria-label="GitHub profile" href="https://github.com/ruoye-ruolan" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg><span>GitHub ↗</span></a>
+ <nav aria-label="Main">
+  <a href="#work">Work</a>
+  <a href="#figures">Figures</a>
+  <a href="https://github.com/ruoye-ruolan">GitHub <span aria-hidden="true">↗</span></a>
+ </nav>
  <button id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><circle class="sun" cx="12" cy="12" r="7"/></svg></button>
-   <button type="button" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  </div>
- </div>
 </header>
 <main id="main">
 <section class="hero">
@@ -58,165 +48,146 @@
   </div>
   <img class="brush" src="/assets/verse.webp" alt="">
  </div>
- <a class="down" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2v23m-8-8 8 8 8-8"/></svg></a>
 </section>
 
-<section class="wrap band" id="work">
- <div class="head"><h2>Selected work</h2>
-  <div class="layout" role="group" aria-label="Work layout">
-   <button type="button" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 20 20"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg></button>
-   <button type="button" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 20 20"><path d="M1 3h3v2H1zM7 3h12v2H7zM1 9h3v2H1zM7 9h12v2H7zM1 15h3v2H1zM7 15h12v2H7z"/></svg></button>
-  </div>
+<div class="course">
+<svg class="river" aria-hidden="true"></svg>
+
+<section class="reach" data-bank="left" id="about">
+ <div class="bank">
+  <h2 class="thesis">How can a scientist trace a figure back to the data and decisions that produced it?</h2>
+  <p>I build software that takes genomics researchers from raw data to finished figures. I work on that question across the stack, from Python and R analyses to Go services and TypeScript interfaces. I also build command-line tools in Rust.</p>
  </div>
- <div class="cases">
-  <article class="feature">
-   <a href="/work/analysis-platform/">
-    <canvas id="helix" aria-hidden="true"></canvas>
-    <div class="case-text">
-     <div class="kicker">01 &nbsp; / &nbsp; Scientific software</div>
-     <h3>Genomics analysis<br> platform</h3>
-     <p>I built the job queue, analysis pipelines and much of the interface for exploring gene expression.</p>
-     <div class="meta">React · Go · PostgreSQL · R · Python</div>
+</section>
+
+<section id="work" aria-labelledby="work-title">
+ <span class="anchor" id="notes"></span>
+ <div class="reach" data-bank="right">
+  <h2 class="place" id="work-title">Work</h2>
+  <article class="bank" id="platform">
+   <h3><a href="/work/analysis-platform/">Genomics analysis platform</a></h3>
+   <p class="lede">I built the job queue, analysis pipelines and much of the interface for exploring gene expression.</p>
+   <p class="facts">React, Go, PostgreSQL, R and Python. Part of a private team platform, so the demos in the case study use made-up data.</p>
+   <figure class="plates">
+   <div><svg viewBox="13 0 180 150" role="img" aria-label="Volcano plot of made-up genes"><path class="axis" d="M14 10V136H192"/><path class="guide" d="M14 95.2H192M70.2 10V136M135.8 10V136"/><g class="faint"><circle cx="61.7" cy="104.2" r="1.6"/><circle cx="85.4" cy="102.3" r="1.6"/><circle cx="99.4" cy="136" r="1.6"/><circle cx="135.3" cy="114.4" r="1.6"/><circle cx="123.4" cy="107.5" r="1.6"/><circle cx="81" cy="98.9" r="1.6"/><circle cx="69.8" cy="112.4" r="1.6"/><circle cx="62.4" cy="99.9" r="1.6"/><circle cx="77.8" cy="136" r="1.6"/><circle cx="79.3" cy="107.4" r="1.6"/><circle cx="105.2" cy="136" r="1.6"/><circle cx="120.8" cy="107.2" r="1.6"/><circle cx="67.7" cy="99.4" r="1.6"/><circle cx="134.6" cy="117.2" r="1.6"/><circle cx="134.5" cy="115.6" r="1.6"/><circle cx="73" cy="98.9" r="1.6"/><circle cx="78.1" cy="99.4" r="1.6"/><circle cx="70.6" cy="69.7" r="1.6"/><circle cx="65.3" cy="110.1" r="1.6"/><circle cx="93.9" cy="102.5" r="1.6"/><circle cx="139.6" cy="97.8" r="1.6"/><circle cx="50.9" cy="99.3" r="1.6"/><circle cx="69.2" cy="97.5" r="1.6"/><circle cx="80.8" cy="114.4" r="1.6"/><circle cx="117.4" cy="93.4" r="1.6"/><circle cx="89" cy="97.8" r="1.6"/><circle cx="114" cy="136" r="1.6"/><circle cx="130.8" cy="71.6" r="1.6"/><circle cx="108.6" cy="136" r="1.6"/><circle cx="98" cy="129.1" r="1.6"/><circle cx="83.9" cy="124.8" r="1.6"/><circle cx="75.3" cy="102.2" r="1.6"/><circle cx="81.1" cy="120" r="1.6"/><circle cx="104.8" cy="126.7" r="1.6"/><circle cx="110.7" cy="130.2" r="1.6"/><circle cx="98.4" cy="106.8" r="1.6"/><circle cx="102.4" cy="124.3" r="1.6"/><circle cx="129.4" cy="122.6" r="1.6"/><circle cx="106" cy="126.3" r="1.6"/><circle cx="89.5" cy="119.5" r="1.6"/><circle cx="91.3" cy="120.2" r="1.6"/><circle cx="133.6" cy="92.2" r="1.6"/><circle cx="116.9" cy="133.2" r="1.6"/><circle cx="126.4" cy="104.5" r="1.6"/><circle cx="128.8" cy="115.8" r="1.6"/><circle cx="89.6" cy="112.1" r="1.6"/><circle cx="58.2" cy="109.7" r="1.6"/><circle cx="59.1" cy="96.2" r="1.6"/><circle cx="76" cy="116.6" r="1.6"/><circle cx="104.5" cy="111.2" r="1.6"/><circle cx="102.2" cy="129.5" r="1.6"/><circle cx="110.7" cy="136" r="1.6"/><circle cx="95.3" cy="120.1" r="1.6"/><circle cx="85.3" cy="107.8" r="1.6"/><circle cx="154.7" cy="99.1" r="1.6"/><circle cx="109" cy="128.6" r="1.6"/><circle cx="104.5" cy="116.7" r="1.6"/><circle cx="109" cy="132.1" r="1.6"/><circle cx="90.1" cy="117.8" r="1.6"/><circle cx="87.6" cy="122.9" r="1.6"/><circle cx="118.8" cy="119.2" r="1.6"/><circle cx="127.2" cy="129.9" r="1.6"/><circle cx="88.5" cy="112.2" r="1.6"/><circle cx="114.9" cy="107.8" r="1.6"/><circle cx="133.3" cy="107.2" r="1.6"/><circle cx="86.8" cy="96.2" r="1.6"/><circle cx="128.3" cy="101.2" r="1.6"/><circle cx="117.5" cy="111.3" r="1.6"/><circle cx="109.7" cy="102.3" r="1.6"/><circle cx="105.5" cy="119.9" r="1.6"/><circle cx="123" cy="110.2" r="1.6"/><circle cx="55.2" cy="108.2" r="1.6"/><circle cx="80.9" cy="119.2" r="1.6"/><circle cx="92.8" cy="134.2" r="1.6"/><circle cx="138.9" cy="101.8" r="1.6"/><circle cx="94.4" cy="128" r="1.6"/><circle cx="111.7" cy="115.6" r="1.6"/><circle cx="107.1" cy="135.3" r="1.6"/><circle cx="69.6" cy="104.3" r="1.6"/><circle cx="118.5" cy="105.7" r="1.6"/><circle cx="80.3" cy="107.8" r="1.6"/><circle cx="72.8" cy="78.8" r="1.6"/><circle cx="81.9" cy="111.9" r="1.6"/><circle cx="119.7" cy="115.7" r="1.6"/><circle cx="91.7" cy="119.5" r="1.6"/><circle cx="128.5" cy="99.3" r="1.6"/><circle cx="72.2" cy="87.2" r="1.6"/><circle cx="90.6" cy="124.6" r="1.6"/><circle cx="131.6" cy="100.3" r="1.6"/><circle cx="104.1" cy="136" r="1.6"/><circle cx="111.7" cy="124" r="1.6"/><circle cx="103.7" cy="115.9" r="1.6"/><circle cx="88.6" cy="136" r="1.6"/><circle cx="125" cy="129.9" r="1.6"/><circle cx="94.8" cy="135.5" r="1.6"/><circle cx="136.1" cy="115.4" r="1.6"/><circle cx="90.4" cy="133.8" r="1.6"/><circle cx="82.3" cy="120.7" r="1.6"/><circle cx="129.5" cy="97.6" r="1.6"/><circle cx="85.4" cy="127.2" r="1.6"/><circle cx="73.3" cy="83.1" r="1.6"/><circle cx="107" cy="109.7" r="1.6"/><circle cx="98.5" cy="117.4" r="1.6"/><circle cx="79.9" cy="107.6" r="1.6"/><circle cx="106.4" cy="120.2" r="1.6"/><circle cx="107.4" cy="123" r="1.6"/><circle cx="94.5" cy="124.3" r="1.6"/><circle cx="95.7" cy="119.6" r="1.6"/><circle cx="131.8" cy="87.6" r="1.6"/><circle cx="81.5" cy="111.4" r="1.6"/><circle cx="127.7" cy="114.9" r="1.6"/><circle cx="111.6" cy="105.2" r="1.6"/><circle cx="124" cy="122.2" r="1.6"/><circle cx="104.4" cy="136" r="1.6"/><circle cx="127.2" cy="126.2" r="1.6"/><circle cx="122.4" cy="114.3" r="1.6"/><circle cx="84.3" cy="104.1" r="1.6"/><circle cx="119.1" cy="109.2" r="1.6"/><circle cx="141.6" cy="104.2" r="1.6"/><circle cx="100.7" cy="129.8" r="1.6"/><circle cx="101.8" cy="136" r="1.6"/><circle cx="101.3" cy="136" r="1.6"/><circle cx="84.7" cy="123" r="1.6"/><circle cx="125.1" cy="121.3" r="1.6"/><circle cx="122.5" cy="109.8" r="1.6"/><circle cx="128.8" cy="101.1" r="1.6"/><circle cx="95.1" cy="136" r="1.6"/><circle cx="93.3" cy="108.5" r="1.6"/><circle cx="137.7" cy="110.1" r="1.6"/><circle cx="94.5" cy="107.5" r="1.6"/><circle cx="119.4" cy="136" r="1.6"/><circle cx="110.5" cy="135.7" r="1.6"/><circle cx="54.9" cy="115.4" r="1.6"/></g><g class="ink"><circle cx="36.4" cy="66.8" r="2.1"/><circle cx="57.3" cy="74.6" r="2.1"/><circle cx="47.2" cy="59.4" r="2.1"/><circle cx="51.2" cy="73.9" r="2.1"/><circle cx="61.9" cy="85.5" r="2.1"/><circle cx="67.3" cy="90" r="2.1"/><circle cx="53.5" cy="85.7" r="2.1"/><circle cx="65.1" cy="71.1" r="2.1"/><circle cx="52.9" cy="55" r="2.1"/><circle cx="68.4" cy="86.1" r="2.1"/><circle cx="68.8" cy="94.1" r="2.1"/><circle cx="26.4" cy="47.3" r="2.1"/><circle cx="29.6" cy="32.9" r="2.1"/><circle cx="62" cy="90.1" r="2.1"/><circle cx="46.2" cy="56.9" r="2.1"/><circle cx="64.2" cy="85.9" r="2.1"/><circle cx="62.9" cy="84.5" r="2.1"/></g><g class="red"><circle cx="160.2" cy="64.2" r="2.1"/><circle cx="145.2" cy="75.6" r="2.1"/><circle cx="137.2" cy="92.8" r="2.1"/><circle cx="151.5" cy="61.3" r="2.1"/><circle cx="161.5" cy="61.1" r="2.1"/><circle cx="163.7" cy="55.5" r="2.1"/><circle cx="167.4" cy="91.5" r="2.1"/><circle cx="183.2" cy="60" r="2.1"/><circle cx="155.2" cy="60.7" r="2.1"/><circle cx="144.5" cy="84.9" r="2.1"/><circle cx="150.6" cy="75.2" r="2.1"/><circle cx="151.1" cy="93.5" r="2.1"/><circle cx="136.7" cy="93" r="2.1"/><circle cx="142.7" cy="85.8" r="2.1"/><circle cx="154.3" cy="70.9" r="2.1"/><circle cx="163.6" cy="68.3" r="2.1"/><circle cx="155.3" cy="87" r="2.1"/><circle cx="168.4" cy="58.5" r="2.1"/><circle cx="162.8" cy="76.4" r="2.1"/><circle cx="141.1" cy="87.7" r="2.1"/></g></svg><span>Differential expression</span></div>
+   <div><svg viewBox="13 0 180 150" role="img" aria-label="Survival curves for two made-up groups"><path class="axis" d="M14 10V136H192"/><path class="ink step" d="M14 15H23.7H29.2H33.5H43.5H55.1V25.3H65.3H69H75.2H81.3H91.3V29.1H101.9V35H106.6H119V39.3H130.1V46.4H142.4V53.3H147.9H157.9H166H175.4V62.3H184.1V72.5H192V84H192"/><path class="ink tick" d="M23.7 12v6M29.2 12v6M33.5 12v6M43.5 12v6M65.3 22.3v6M69 22.3v6M75.2 22.3v6M81.3 22.3v6M106.6 32v6M147.9 50.3v6M157.9 50.3v6M166 50.3v6"/><path class="red step" d="M14 15H20.6V26.1H26.4V36.8H32.4H36.1V46.8H42.5V51.1H46.7V59.2H52.5H56.5V70.9H62.6V81.8H73.7V93.5H83.6V98H89.7V103H95.5V107.8H99.8V118.2H109.1V122.7H115.2H121.7V131.2H192"/><path class="red tick" d="M32.4 33.8v6M52.5 56.2v6M115.2 119.7v6"/></svg><span>Survival</span></div>
+   <div><svg viewBox="13 0 180 150" role="img" aria-label="Embedding of made-up single cells in five clusters"><path class="axis" d="M14 10V136H192"/><g class="d1"><circle cx="62.1" cy="44.7" r="1.7"/><circle cx="65.5" cy="62.6" r="1.7"/><circle cx="87.6" cy="54.4" r="1.7"/><circle cx="56.8" cy="29.3" r="1.7"/><circle cx="78.7" cy="43.2" r="1.7"/><circle cx="69" cy="52.6" r="1.7"/><circle cx="59.5" cy="48.6" r="1.7"/><circle cx="44.5" cy="52.5" r="1.7"/><circle cx="87.4" cy="56" r="1.7"/><circle cx="59.4" cy="40.6" r="1.7"/><circle cx="84" cy="37.7" r="1.7"/><circle cx="66.8" cy="44.2" r="1.7"/><circle cx="77.1" cy="63.2" r="1.7"/><circle cx="78.7" cy="35.7" r="1.7"/><circle cx="45" cy="58.7" r="1.7"/><circle cx="63.6" cy="63.7" r="1.7"/><circle cx="78.6" cy="56.9" r="1.7"/><circle cx="55.2" cy="45.1" r="1.7"/><circle cx="64.2" cy="59.5" r="1.7"/><circle cx="80" cy="46.5" r="1.7"/><circle cx="62.4" cy="50.7" r="1.7"/><circle cx="60.5" cy="85.3" r="1.7"/><circle cx="36.5" cy="55.2" r="1.7"/><circle cx="52.5" cy="58.1" r="1.7"/><circle cx="69.2" cy="50.8" r="1.7"/><circle cx="38.5" cy="45.3" r="1.7"/><circle cx="41" cy="49.5" r="1.7"/><circle cx="73.4" cy="64.9" r="1.7"/><circle cx="63.3" cy="44" r="1.7"/><circle cx="57.7" cy="50.8" r="1.7"/><circle cx="61.9" cy="62.4" r="1.7"/><circle cx="63" cy="61.8" r="1.7"/><circle cx="35.4" cy="35.8" r="1.7"/><circle cx="55.3" cy="36.8" r="1.7"/><circle cx="41.3" cy="52.3" r="1.7"/><circle cx="52" cy="31.2" r="1.7"/><circle cx="53.4" cy="38.1" r="1.7"/><circle cx="66.5" cy="53.3" r="1.7"/><circle cx="51.3" cy="53.5" r="1.7"/><circle cx="79" cy="58.1" r="1.7"/><circle cx="79.7" cy="49" r="1.7"/><circle cx="57.4" cy="42.7" r="1.7"/><circle cx="48.8" cy="62.8" r="1.7"/><circle cx="71.3" cy="52.8" r="1.7"/><circle cx="81.4" cy="53.7" r="1.7"/><circle cx="55.5" cy="52" r="1.7"/></g><g class="d2"><circle cx="137.7" cy="37.2" r="1.7"/><circle cx="98.6" cy="42.5" r="1.7"/><circle cx="100.2" cy="35.8" r="1.7"/><circle cx="117" cy="46.7" r="1.7"/><circle cx="112" cy="47.5" r="1.7"/><circle cx="116" cy="45" r="1.7"/><circle cx="131.6" cy="35.3" r="1.7"/><circle cx="139" cy="53.5" r="1.7"/><circle cx="94.8" cy="29.3" r="1.7"/><circle cx="123" cy="21.2" r="1.7"/><circle cx="121.8" cy="51.9" r="1.7"/><circle cx="123.9" cy="44.7" r="1.7"/><circle cx="141.1" cy="62.5" r="1.7"/><circle cx="110.4" cy="47.6" r="1.7"/><circle cx="124.8" cy="43.5" r="1.7"/><circle cx="103.9" cy="36.5" r="1.7"/><circle cx="105.6" cy="37.1" r="1.7"/><circle cx="112.2" cy="53.6" r="1.7"/><circle cx="138.8" cy="40.7" r="1.7"/><circle cx="122.8" cy="56.2" r="1.7"/><circle cx="128.4" cy="45.1" r="1.7"/><circle cx="106.1" cy="41.5" r="1.7"/><circle cx="133" cy="42.3" r="1.7"/><circle cx="133" cy="54" r="1.7"/><circle cx="125.2" cy="35.7" r="1.7"/><circle cx="116.2" cy="31.2" r="1.7"/><circle cx="133.6" cy="48.2" r="1.7"/><circle cx="108.5" cy="51.1" r="1.7"/><circle cx="116.8" cy="36.2" r="1.7"/><circle cx="117.4" cy="38.7" r="1.7"/><circle cx="134.4" cy="36" r="1.7"/><circle cx="120.4" cy="38.7" r="1.7"/><circle cx="124" cy="33.8" r="1.7"/><circle cx="131.5" cy="41.6" r="1.7"/><circle cx="145.6" cy="56.4" r="1.7"/><circle cx="142.2" cy="29.3" r="1.7"/><circle cx="130.9" cy="52.8" r="1.7"/><circle cx="127.3" cy="73.8" r="1.7"/></g><g class="d3"><circle cx="147.6" cy="100.5" r="1.7"/><circle cx="133.5" cy="85.4" r="1.7"/><circle cx="144.1" cy="85.4" r="1.7"/><circle cx="116.5" cy="90.2" r="1.7"/><circle cx="135" cy="84.7" r="1.7"/><circle cx="145.2" cy="94.3" r="1.7"/><circle cx="156.2" cy="85.1" r="1.7"/><circle cx="137.6" cy="89.2" r="1.7"/><circle cx="123.1" cy="75" r="1.7"/><circle cx="148.3" cy="97.4" r="1.7"/><circle cx="136.9" cy="101" r="1.7"/><circle cx="119.7" cy="89.7" r="1.7"/><circle cx="133.5" cy="117.9" r="1.7"/><circle cx="158.4" cy="92.5" r="1.7"/><circle cx="123.6" cy="69.1" r="1.7"/><circle cx="110.3" cy="95.1" r="1.7"/><circle cx="106.5" cy="79.9" r="1.7"/><circle cx="190.6" cy="107.7" r="1.7"/><circle cx="149.6" cy="87.3" r="1.7"/><circle cx="143.9" cy="106.8" r="1.7"/><circle cx="141.2" cy="77.2" r="1.7"/><circle cx="165.5" cy="100.2" r="1.7"/><circle cx="163.7" cy="83.1" r="1.7"/><circle cx="132.9" cy="100.3" r="1.7"/><circle cx="153.7" cy="106.2" r="1.7"/><circle cx="161.4" cy="103.7" r="1.7"/><circle cx="141.4" cy="107.8" r="1.7"/><circle cx="149.7" cy="98.1" r="1.7"/><circle cx="156.6" cy="92.9" r="1.7"/><circle cx="162.4" cy="101.8" r="1.7"/><circle cx="158.5" cy="96.5" r="1.7"/><circle cx="157.9" cy="118.1" r="1.7"/><circle cx="150.6" cy="101.3" r="1.7"/><circle cx="124.1" cy="101.5" r="1.7"/><circle cx="180.2" cy="112.7" r="1.7"/><circle cx="139.7" cy="92.2" r="1.7"/><circle cx="136.9" cy="86" r="1.7"/><circle cx="178.9" cy="100.8" r="1.7"/><circle cx="123.1" cy="84.4" r="1.7"/><circle cx="170.5" cy="94.8" r="1.7"/><circle cx="163.6" cy="81.6" r="1.7"/><circle cx="136.7" cy="100.1" r="1.7"/><circle cx="126.7" cy="87" r="1.7"/><circle cx="148.2" cy="98.5" r="1.7"/></g><g class="d4"><circle cx="98.8" cy="95.8" r="1.7"/><circle cx="79.4" cy="113.2" r="1.7"/><circle cx="86.4" cy="117.1" r="1.7"/><circle cx="87.2" cy="115.5" r="1.7"/><circle cx="31.5" cy="101.2" r="1.7"/><circle cx="77.8" cy="88.5" r="1.7"/><circle cx="80.2" cy="106.9" r="1.7"/><circle cx="72.9" cy="93.8" r="1.7"/><circle cx="67" cy="109.8" r="1.7"/><circle cx="84.4" cy="106" r="1.7"/><circle cx="82.5" cy="101" r="1.7"/><circle cx="90.9" cy="110.4" r="1.7"/><circle cx="66.7" cy="103.9" r="1.7"/><circle cx="91.5" cy="109.1" r="1.7"/><circle cx="90.3" cy="114.6" r="1.7"/><circle cx="81.6" cy="113.6" r="1.7"/><circle cx="48.9" cy="85.3" r="1.7"/><circle cx="92.7" cy="121.9" r="1.7"/><circle cx="68.4" cy="101.7" r="1.7"/><circle cx="64.8" cy="101.7" r="1.7"/><circle cx="64.7" cy="110.8" r="1.7"/><circle cx="74.2" cy="116.4" r="1.7"/><circle cx="68.7" cy="92" r="1.7"/><circle cx="82.3" cy="113.4" r="1.7"/><circle cx="49.7" cy="94.2" r="1.7"/><circle cx="73.8" cy="92.4" r="1.7"/><circle cx="84.8" cy="105" r="1.7"/><circle cx="83.6" cy="117.3" r="1.7"/><circle cx="92.9" cy="94" r="1.7"/><circle cx="89.5" cy="107" r="1.7"/></g><g class="red"><circle cx="120.1" cy="74" r="1.7"/><circle cx="105.1" cy="74.9" r="1.7"/><circle cx="105.1" cy="70.2" r="1.7"/><circle cx="115.2" cy="78.4" r="1.7"/><circle cx="114.1" cy="73.1" r="1.7"/><circle cx="117.1" cy="74.9" r="1.7"/><circle cx="112" cy="79.9" r="1.7"/><circle cx="112.9" cy="73.1" r="1.7"/><circle cx="113.5" cy="78.8" r="1.7"/><circle cx="109.3" cy="71.2" r="1.7"/><circle cx="107.3" cy="80.1" r="1.7"/><circle cx="118.9" cy="79.9" r="1.7"/></g></svg><span>Single cells</span></div>
+   <div><svg viewBox="13 0 180 150" role="img" aria-label="Heatmap of made-up expression, darker ink for higher values"><path class="axis" d="M14 10V136H192"/><g class="ink"><rect x="20" y="10" width="12.6" height="11.7" opacity="0.84"/><rect x="34.2" y="10" width="12.6" height="11.7" opacity="0.72"/><rect x="48.3" y="10" width="12.6" height="11.7" opacity="0.77"/><rect x="62.5" y="10" width="12.6" height="11.7" opacity="0.73"/><rect x="76.7" y="10" width="12.6" height="11.7" opacity="0.84"/><rect x="90.8" y="10" width="12.6" height="11.7" opacity="0.72"/><rect x="105" y="10" width="12.6" height="11.7" opacity="0.28"/><rect x="119.2" y="10" width="12.6" height="11.7" opacity="0.12"/><rect x="133.3" y="10" width="12.6" height="11.7" opacity="0.04"/><rect x="147.5" y="10" width="12.6" height="11.7" opacity="0.21"/><rect x="161.7" y="10" width="12.6" height="11.7" opacity="0.25"/><rect x="175.8" y="10" width="12.6" height="11.7" opacity="0.08"/><rect x="20" y="23.3" width="12.6" height="11.7" opacity="0.67"/><rect x="34.2" y="23.3" width="12.6" height="11.7" opacity="0.88"/><rect x="48.3" y="23.3" width="12.6" height="11.7" opacity="0.69"/><rect x="62.5" y="23.3" width="12.6" height="11.7" opacity="0.62"/><rect x="76.7" y="23.3" width="12.6" height="11.7" opacity="0.64"/><rect x="90.8" y="23.3" width="12.6" height="11.7" opacity="0.79"/><rect x="105" y="23.3" width="12.6" height="11.7" opacity="0.25"/><rect x="119.2" y="23.3" width="12.6" height="11.7" opacity="0.08"/><rect x="133.3" y="23.3" width="12.6" height="11.7" opacity="0.06"/><rect x="147.5" y="23.3" width="12.6" height="11.7" opacity="0.15"/><rect x="161.7" y="23.3" width="12.6" height="11.7" opacity="0.04"/><rect x="175.8" y="23.3" width="12.6" height="11.7" opacity="0.10"/><rect x="20" y="36.7" width="12.6" height="11.7" opacity="0.60"/><rect x="34.2" y="36.7" width="12.6" height="11.7" opacity="0.71"/><rect x="48.3" y="36.7" width="12.6" height="11.7" opacity="0.65"/><rect x="62.5" y="36.7" width="12.6" height="11.7" opacity="0.56"/><rect x="76.7" y="36.7" width="12.6" height="11.7" opacity="0.84"/><rect x="90.8" y="36.7" width="12.6" height="11.7" opacity="0.61"/><rect x="105" y="36.7" width="12.6" height="11.7" opacity="0.04"/><rect x="119.2" y="36.7" width="12.6" height="11.7" opacity="0.20"/><rect x="133.3" y="36.7" width="12.6" height="11.7" opacity="0.13"/><rect x="147.5" y="36.7" width="12.6" height="11.7" opacity="0.14"/><rect x="161.7" y="36.7" width="12.6" height="11.7" opacity="0.23"/><rect x="175.8" y="36.7" width="12.6" height="11.7" opacity="0.04"/><rect x="20" y="50" width="12.6" height="11.7" opacity="0.79"/><rect x="34.2" y="50" width="12.6" height="11.7" opacity="0.71"/><rect x="48.3" y="50" width="12.6" height="11.7" opacity="0.74"/><rect x="62.5" y="50" width="12.6" height="11.7" opacity="0.61"/><rect x="76.7" y="50" width="12.6" height="11.7" opacity="0.62"/><rect x="90.8" y="50" width="12.6" height="11.7" opacity="0.79"/><rect x="105" y="50" width="12.6" height="11.7" opacity="0.15"/><rect x="119.2" y="50" width="12.6" height="11.7" opacity="0.06"/><rect x="133.3" y="50" width="12.6" height="11.7" opacity="0.27"/><rect x="147.5" y="50" width="12.6" height="11.7" opacity="0.21"/><rect x="161.7" y="50" width="12.6" height="11.7" opacity="0.05"/><rect x="175.8" y="50" width="12.6" height="11.7" opacity="0.04"/><rect x="20" y="63.3" width="12.6" height="11.7" opacity="0.05"/><rect x="34.2" y="63.3" width="12.6" height="11.7" opacity="0.04"/><rect x="48.3" y="63.3" width="12.6" height="11.7" opacity="0.13"/><rect x="62.5" y="63.3" width="12.6" height="11.7" opacity="0.04"/><rect x="76.7" y="63.3" width="12.6" height="11.7" opacity="0.16"/><rect x="90.8" y="63.3" width="12.6" height="11.7" opacity="0.04"/><rect x="105" y="63.3" width="12.6" height="11.7" opacity="0.68"/><rect x="119.2" y="63.3" width="12.6" height="11.7" opacity="0.85"/><rect x="133.3" y="63.3" width="12.6" height="11.7" opacity="0.81"/><rect x="147.5" y="63.3" width="12.6" height="11.7" opacity="0.68"/><rect x="161.7" y="63.3" width="12.6" height="11.7" opacity="0.83"/><rect x="175.8" y="63.3" width="12.6" height="11.7" opacity="0.58"/><rect x="20" y="76.7" width="12.6" height="11.7" opacity="0.04"/><rect x="34.2" y="76.7" width="12.6" height="11.7" opacity="0.16"/><rect x="48.3" y="76.7" width="12.6" height="11.7" opacity="0.28"/><rect x="62.5" y="76.7" width="12.6" height="11.7" opacity="0.28"/><rect x="76.7" y="76.7" width="12.6" height="11.7" opacity="0.17"/><rect x="90.8" y="76.7" width="12.6" height="11.7" opacity="0.30"/><rect x="105" y="76.7" width="12.6" height="11.7" opacity="0.65"/><rect x="119.2" y="76.7" width="12.6" height="11.7" opacity="0.75"/><rect x="133.3" y="76.7" width="12.6" height="11.7" opacity="0.65"/><rect x="147.5" y="76.7" width="12.6" height="11.7" opacity="0.76"/><rect x="161.7" y="76.7" width="12.6" height="11.7" opacity="0.65"/><rect x="175.8" y="76.7" width="12.6" height="11.7" opacity="0.64"/><rect x="20" y="90" width="12.6" height="11.7" opacity="0.28"/><rect x="34.2" y="90" width="12.6" height="11.7" opacity="0.18"/><rect x="48.3" y="90" width="12.6" height="11.7" opacity="0.06"/><rect x="62.5" y="90" width="12.6" height="11.7" opacity="0.04"/><rect x="76.7" y="90" width="12.6" height="11.7" opacity="0.30"/><rect x="90.8" y="90" width="12.6" height="11.7" opacity="0.09"/><rect x="105" y="90" width="12.6" height="11.7" opacity="0.80"/><rect x="119.2" y="90" width="12.6" height="11.7" opacity="0.60"/><rect x="133.3" y="90" width="12.6" height="11.7" opacity="0.68"/><rect x="147.5" y="90" width="12.6" height="11.7" opacity="0.76"/><rect x="161.7" y="90" width="12.6" height="11.7" opacity="0.65"/><rect x="175.8" y="90" width="12.6" height="11.7" opacity="0.83"/><rect x="20" y="103.3" width="12.6" height="11.7" opacity="0.21"/><rect x="34.2" y="103.3" width="12.6" height="11.7" opacity="0.18"/><rect x="48.3" y="103.3" width="12.6" height="11.7" opacity="0.27"/><rect x="62.5" y="103.3" width="12.6" height="11.7" opacity="0.04"/><rect x="76.7" y="103.3" width="12.6" height="11.7" opacity="0.29"/><rect x="90.8" y="103.3" width="12.6" height="11.7" opacity="0.06"/><rect x="105" y="103.3" width="12.6" height="11.7" opacity="0.73"/><rect x="119.2" y="103.3" width="12.6" height="11.7" opacity="0.57"/><rect x="133.3" y="103.3" width="12.6" height="11.7" opacity="0.86"/><rect x="147.5" y="103.3" width="12.6" height="11.7" opacity="0.76"/><rect x="161.7" y="103.3" width="12.6" height="11.7" opacity="0.64"/><rect x="175.8" y="103.3" width="12.6" height="11.7" opacity="0.75"/><rect x="20" y="116.7" width="12.6" height="11.7" opacity="0.07"/><rect x="34.2" y="116.7" width="12.6" height="11.7" opacity="0.18"/><rect x="48.3" y="116.7" width="12.6" height="11.7" opacity="0.16"/><rect x="62.5" y="116.7" width="12.6" height="11.7" opacity="0.04"/><rect x="76.7" y="116.7" width="12.6" height="11.7" opacity="0.06"/><rect x="90.8" y="116.7" width="12.6" height="11.7" opacity="0.26"/><rect x="105" y="116.7" width="12.6" height="11.7" opacity="0.66"/><rect x="119.2" y="116.7" width="12.6" height="11.7" opacity="0.56"/><rect x="133.3" y="116.7" width="12.6" height="11.7" opacity="0.88"/><rect x="147.5" y="116.7" width="12.6" height="11.7" opacity="0.72"/><rect x="161.7" y="116.7" width="12.6" height="11.7" opacity="0.85"/><rect x="175.8" y="116.7" width="12.6" height="11.7" opacity="0.82"/></g></svg><span>Expression</span></div>
+    <figcaption>Four kinds of figure the platform draws, sketched here from made-up data.</figcaption>
+   </figure>
+   <ul class="asked">
+    <li><a href="/work/analysis-platform/#late-worker">What if a worker everyone gave up on finishes anyway?</a><p>Its result names an attempt that has since been replaced, so it changes nothing.</p></li>
+    <li><a href="/work/analysis-platform/#slow-engine">Is a slow engine a broken engine?</a><p>Not yet. A timeout means busy, so the service first sends it less work at once.</p></li>
+    <li><a href="/work/analysis-platform/#refuse">When should a statistics tool refuse your data?</a><p>When the method can’t accept it. The refusal names the gene or sample at fault.</p></li>
+    <li><a href="/work/analysis-platform/#missing-data">What should a saved figure do once its data is gone?</a><p>Say so. It never redraws itself from whatever is left.</p></li>
+   </ul>
+   <a class="more" href="/work/analysis-platform/">Read the case study<span class="hush">: genomics analysis platform</span></a>
+  </article>
+ </div>
+
+ <div class="reach" data-bank="left">
+  <article class="bank" id="assistant">
+   <h3><a href="/work/research-assistant/">Research assistant</a></h3>
+   <p class="lede">I designed a service that runs only the plan a researcher approves.</p>
+   <p class="facts">Go. Tested but not yet released. Part of the same private platform, so its demo also uses made-up data.</p>
+   <figure class="joint" id="joint">
+    <div class="slips">
+     <div class="slip">
+      <h4>Plan, as approved</h4>
+      <dl><div><dt>Samples</dt><dd>120</dd></div><div><dt>Genes kept</dt><dd>top 500</dd></div><div><dt>Components</dt><dd>2</dd></div></dl>
+      <span class="half" aria-hidden="true"><b>Approved</b></span>
+     </div>
+     <div class="slip">
+      <h4>Plan, as requested</h4>
+      <dl><div><dt>Samples</dt><dd>120</dd></div><div><dt>Genes kept</dt><dd data-changed>top 500</dd></div><div><dt>Components</dt><dd>2</dd></div></dl>
+      <span class="half" aria-hidden="true"><b>Approved</b></span>
+     </div>
     </div>
-    <span class="arrow" aria-hidden="true"></span>
-   </a>
+    <div class="actions"><button type="button" hidden>Change the plan after approval</button></div>
+    <output>The plan matches its approval. The job can run.</output>
+    <figcaption>An approval covers one exact plan, the way a seal stamped across two sheets shows if either is swapped. A sketch with made-up values.</figcaption>
+   </figure>
+   <ul class="asked">
+    <li><a href="/work/research-assistant/#approval">What exactly does a person approve?</a><p>One revision of one plan, on the data they were shown, within five minutes.</p></li>
+    <li><a href="/work/research-assistant/#numbers">How do you stop a model from inventing a number?</a><p>Never let it supply one. It cites a stored result and the platform fills in the value.</p></li>
+    <li><a href="/work/research-assistant/#twice">How do you know a crash won’t run the same job twice?</a><p>Crash it at random. In 10,000 schedules in each of two tests, no job was accepted twice.</p></li>
+   </ul>
+   <a class="more" href="/work/research-assistant/">Read the case study<span class="hush">: research assistant</span></a>
   </article>
-  <article class="assistant-project">
-   <a href="/work/research-assistant/">
-    <svg class="graphic" id="weave" viewBox="0 0 300 300" aria-hidden="true"></svg>
-    <div class="case-text">
-     <div class="kicker">02 &nbsp; / &nbsp; AI systems</div>
-     <h3>Research assistant</h3>
-     <p>I designed a service that runs only the plan a researcher approves.</p>
-     <div class="meta">Go · Unreleased</div>
+ </div>
+
+ <div class="reach" data-bank="right">
+  <span class="anchor" id="open-source"></span>
+  <article class="bank" id="clipbridge">
+   <h3><a href="https://github.com/ruoye-ruolan/clip-bridge">ClipBridge</a></h3>
+   <p class="lede">Paste Mac screenshots into remote Linux or WSL terminals over SSH. Your original screenshot stays on the Mac clipboard.</p>
+   <p class="facts">Rust, for macOS and Linux. Open source, with native Mac packages, a Linux companion and a guided setup.</p>
+   <figure class="paste">
+    <div class="shot" role="img" aria-label="A screenshot, shown here as a corner of the painting"></div>
+    <div class="wire">SSH</div>
+    <pre class="session"><code>ssh dev-server
+claude
+<span># copy on the Mac, then paste here</span></code></pre>
+    <figcaption>With the SSH session open, copy on the Mac, then paste in the remote terminal.</figcaption>
+   </figure>
+   <p class="more links"><a href="https://github.com/ruoye-ruolan/clip-bridge">Source on GitHub <span aria-hidden="true">↗</span></a> <a href="https://github.com/ruoye-ruolan/clip-bridge/releases">Native releases <span aria-hidden="true">↗</span></a></p>
+   <p class="also"><b>Also on GitHub:</b> <a href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">LLM fine-tuning practice</a>, my study plan for language model fine-tuning and retrieval-augmented generation, with Python exercises. <a href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice/blob/master/plans/llm-finetuning-rag-learning-plan.md">Read the plan <span aria-hidden="true">↗</span></a></p>
+  </article>
+ </div>
+</section>
+
+<section class="figures" id="figures" aria-labelledby="figures-title">
+ <span class="anchor" id="research"></span>
+ <noscript><p class="reach">These two figures are drawn in the browser, so they need JavaScript.</p></noscript>
+ <div class="reach" data-bank="left">
+  <h2 class="place" id="figures-title">Figures</h2>
+  <article class="bank">
+   <h3>Reading the ridgelines</h3>
+   <p class="lede">How much of a peak survives smoothing? Choose a signature, then change the bandwidth to see which peaks merge.</p>
+   <figure class="ridge" id="ridge">
+    <svg viewBox="0 0 1200 640" role="img" aria-label="Ridgeline plot of simulated gene expression"></svg>
+    <div class="controls">
+     <fieldset>
+      <legend>Signature</legend>
+      <label><input type="radio" name="signature" value="Interferon" checked><span>Interferon</span></label>
+      <label><input type="radio" name="signature" value="Myeloid"><span>Myeloid</span></label>
+      <label><input type="radio" name="signature" value="Cytotoxic"><span>Cytotoxic</span></label>
+      <label><input type="radio" name="signature" value="B lineage"><span>B lineage</span></label>
+     </fieldset>
+     <label class="slide">Smoothing <input type="range" min="0.05" max="0.6" step="0.01" value="0.07"></label>
     </div>
-    <span class="arrow" aria-hidden="true"></span>
-   </a>
+    <output aria-live="polite"></output>
+    <figcaption>Each ridge represents 260 simulated cells. The red dots mark the mean score for each cell type.</figcaption>
+   </figure>
   </article>
-  <article class="clip">
-   <a href="https://github.com/ruoye-ruolan/clip-bridge">
-    <svg class="graphic" viewBox="0 0 300 300" aria-hidden="true">
-     <defs>
-      <linearGradient id="screen" x1="0" y1="0" x2=".8" y2="1">
-       <stop stop-color="#415953"/><stop offset="1" stop-color="#102422"/>
-      </linearGradient>
-      <linearGradient id="wash" x1="0" y1="0" x2=".8" y2=".9">
-       <stop stop-color="#fffcf7"/><stop offset="1" stop-color="#ece7d8"/>
-      </linearGradient>
-     </defs>
-     <g transform="translate(94 55) rotate(12)">
-      <rect width="167" height="136" rx="12" fill="url(#wash)" stroke="#a68b70"/>
-      <circle cx="121" cy="39" r="16" fill="#cf6243"/>
-      <path d="M10 99 64 38 108 92 132 68 157 99V124H10Z" fill="#8baba0"/>
-      <path d="M10 121 53 85 78 97 111 80 157 110V124H10Z" fill="#527568"/>
-     </g>
-     <g transform="translate(35 118) rotate(-10)">
-      <rect width="176" height="121" rx="12" fill="url(#screen)" stroke="#47665e"/>
-      <path stroke="#789089" d="M0 27h176"/>
-      <circle cx="16" cy="14" r="3.5" fill="#f68765"/><circle cx="29" cy="14" r="3.5" fill="#eed293"/><circle cx="42" cy="14" r="3.5" fill="#97cbaa"/>
-      <path fill="none" stroke="#f4eddd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m25 53 15 14-15 14m25 2h26"/>
-     </g>
-    </svg>
-    <div class="case-text">
-     <div class="kicker">03 &nbsp; / &nbsp; Developer tools</div>
-     <h3>ClipBridge</h3>
-     <p>Paste Mac screenshots into remote Linux or WSL terminals over SSH.</p>
-     <div class="meta">Rust · macOS · Linux</div>
+ </div>
+
+ <div class="reach" data-bank="right">
+  <article class="bank">
+   <h3>When does a network split?</h3>
+   <p class="lede">Raise the minimum edge weight to remove weaker connections. Watch which groups stay connected and which nodes become isolated.</p>
+   <figure id="network">
+    <svg viewBox="0 0 680 388" role="img" aria-label="Illustrative weighted network"></svg>
+    <div class="controls">
+     <label class="slide">Threshold <input type="range" min="0" max="1" value="0.45" step="0.01"></label>
+     <button class="reset" type="button">Reset threshold</button>
     </div>
-    <span class="arrow" aria-hidden="true"></span>
-   </a>
-  </article>
- </div>
- <p class="disclosure">The first two projects are part of a private team platform. Their demos use fictional data.</p>
-</section>
-<section class="wrap band" id="research">
- <div class="head"><h2>Visual lab</h2>
-  <div class="lab-switch" role="group" aria-label="Visualization">
-   <button aria-pressed="true" aria-controls="ridge">Ridgelines</button>
-   <button aria-pressed="false" aria-controls="network">Network</button>
-  </div>
- </div>
-<figure class="ridge" id="ridge">
- <div class="plot-view">
- <svg viewBox="0 0 1200 640" role="img" aria-label="Ridgeline plot of simulated gene expression"></svg>
- <figcaption>Each ridge represents 260 simulated cells. The red dots mark the mean score for each cell type.</figcaption>
- </div>
- <div class="plot-tools">
-  <span class="kicker">Interactive figure</span>
-  <h3>Reading the ridgelines</h3>
-  <p>How much of a peak survives smoothing? Choose a signature, then change the bandwidth to see which peaks merge.</p>
- <div class="controls">
-  <fieldset>
-   <legend>Signature</legend>
-   <label><input type="radio" name="signature" value="Interferon" checked><span>Interferon</span></label>
-   <label><input type="radio" name="signature" value="Myeloid"><span>Myeloid</span></label>
-   <label><input type="radio" name="signature" value="Cytotoxic"><span>Cytotoxic</span></label>
-   <label><input type="radio" name="signature" value="B lineage"><span>B lineage</span></label>
-  </fieldset>
-  <label class="slide">Smoothing <input type="range" min="0.05" max="0.6" step="0.01" value="0.07"></label>
- </div>
- <output aria-live="polite"></output>
- </div>
-</figure>
-<figure class="ridge" id="network" hidden>
- <div class="plot-view">
-  <svg viewBox="0 0 680 388" role="img" aria-label="Illustrative weighted network"></svg>
-  <figcaption>30 fictional nodes. Each line represents a simulated connection. The red nodes link different groups.</figcaption>
- </div>
- <div class="plot-tools">
-  <span class="kicker">Interactive figure</span>
-  <h3>When does a network split?</h3>
-  <p>Raise the minimum edge weight to remove weaker connections. Watch which groups stay connected and which nodes become isolated.</p>
-  <div class="controls">
-   <label class="slide">Threshold <input type="range" min="0" max="1" value="0.45" step="0.01"></label>
-   <button class="reset" type="button">Reset threshold</button>
-  </div>
-  <output aria-live="polite"></output>
- </div>
-</figure>
-</section>
-<section class="wrap band" id="open-source">
- <div class="head"><h2>Open source</h2></div>
- <div class="sources">
-  <article><div class="kicker">Rust · macOS · Linux</div><h3><a href="https://github.com/ruoye-ruolan/clip-bridge">ClipBridge</a></h3>
-   <p>Native Mac packages, a Linux companion and a guided setup. Your original screenshot stays on the Mac clipboard.</p>
-   <a class="text-link" href="https://github.com/ruoye-ruolan/clip-bridge/releases">Native releases ↗</a>
-  </article>
-  <article><div class="kicker">Python · LoRA · RAG</div><h3><a href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice">LLM fine-tuning practice</a></h3>
-   <p>My study plan for language model fine-tuning and retrieval-augmented generation, with Python exercises.</p>
-   <a class="text-link" href="https://github.com/ruoye-ruolan/fine-tuning-ai-practice/blob/master/plans/llm-finetuning-rag-learning-plan.md">Read the plan ↗</a>
+    <output aria-live="polite"></output>
+    <figcaption>30 fictional nodes. Each line represents a simulated connection. The red nodes link different groups.</figcaption>
+   </figure>
   </article>
  </div>
 </section>
-<section class="wrap band" id="notes">
- <div class="head"><h2>Field notes</h2></div>
- <div class="filters" role="group" aria-label="Filter field notes">
-  <button aria-pressed="true">All</button><button aria-pressed="false">Systems</button><button aria-pressed="false">Data</button><button aria-pressed="false">AI</button>
+
+<footer class="reach closing" data-bank="left">
+ <div class="bank">
+  <h2><a href="https://github.com/ruoye-ruolan">Find me on GitHub <span aria-hidden="true">↗</span></a></h2>
+  <blockquote>“The mountains end where the plain begins; the river flows into the great wilderness.”</blockquote>
+  <p>Li Bai, “Farewell at Jingmen”, the verse inscribed on the painting at the top of this page.</p>
+  <p class="signature"><img src="/assets/ye-lan.svg?v=2" alt="" width="44" height="44"><span>ruoye-ruolan<br><a href="#main">Back to top</a></span></p>
  </div>
- <ul class="notes">
-  <li data-topic="Systems"><a href="/work/analysis-platform/#late-worker"><span class="kicker">Systems</span>What if a worker everyone gave up on finishes anyway?</a></li>
-  <li data-topic="Systems"><a href="/work/analysis-platform/#slow-engine"><span class="kicker">Systems</span>Is a slow engine a broken engine?</a></li>
-  <li data-topic="Data"><a href="/work/analysis-platform/#refuse"><span class="kicker">Data</span>When should a statistics tool refuse your data?</a></li>
-  <li data-topic="Data"><a href="/work/analysis-platform/#missing-data"><span class="kicker">Data</span>What should a saved figure do once its data is gone?</a></li>
-  <li data-topic="AI"><a href="/work/research-assistant/#approval"><span class="kicker">AI</span>What exactly does a person approve?</a></li>
-  <li data-topic="AI"><a href="/work/research-assistant/#numbers"><span class="kicker">AI</span>How do you stop a model from inventing a number?</a></li>
-  <li data-topic="Systems"><a href="/work/research-assistant/#twice"><span class="kicker">Systems</span>How do you know a crash won’t run the same job twice?</a></li>
- </ul>
-</section>
-<section class="wrap band" id="about">
- <div class="head"><h2>About me</h2></div>
- <div class="about-copy">
-  <p>How can a scientist trace a figure back to the data and decisions that produced it?</p>
-  <div><p>I’m ruoye-ruolan, a bioinformatics and full-stack engineer. I work on that question across the stack, from Python and R analyses to Go services and TypeScript interfaces. I also build command-line tools in Rust.</p>
-   <a class="text-link" href="https://github.com/ruoye-ruolan">Find me on GitHub ↗</a>
-  </div>
- </div>
-</section>
-</main>
-<footer class="wrap">
- <img src="/assets/ye-lan.svg?v=2" alt="" width="34" height="34">
- <span>ruoye-ruolan</span>
- <a href="#main">Back to top ↑</a>
 </footer>
+</div>
+</main>
 </body>
 </html>
